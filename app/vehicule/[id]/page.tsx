@@ -1,6 +1,5 @@
 import { cache } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Oswald } from "next/font/google";
@@ -10,8 +9,12 @@ import { getDealerConfig, telHref } from "@/lib/dealer/config";
 import { displayTitle } from "../format";
 import type { CatalogVehicle } from "@/lib/catalog/types";
 import { LeadForm } from "./LeadForm";
+import { PhotoGallery } from "./PhotoGallery";
+import { CloseToInventory } from "./CloseToInventory";
 
 export const revalidate = 900;
+
+const INVENTORY_URL = process.env.SITE_INVENTORY_URL ?? "https://camion-hino.ca/inventaire";
 
 const oswald = Oswald({ subsets: ["latin"], weight: ["500", "600", "700"] });
 
@@ -83,7 +86,6 @@ export default async function VehiclePage({ params }: PageProps) {
   const dealer = getDealerConfig();
   const title = displayTitle(vehicle);
   const tel = telHref(dealer.contact.phone);
-  const hero = row.photos[0] ? photoSrc(row.photos[0]) : undefined;
 
   return (
     <main
@@ -100,57 +102,51 @@ export default async function VehiclePage({ params }: PageProps) {
             </span>
           </span>
         </div>
-        {dealer.contact.phone && (
-          <a
-            href={tel ?? undefined}
-            className="text-right text-sm font-semibold tracking-wide text-white/80 transition hover:text-white sm:text-base"
-          >
-            <span className="hidden text-[10px] uppercase tracking-[0.3em] text-white/40 sm:block">
-              Contactez-nous
-            </span>
-            {dealer.contact.phone}
-          </a>
-        )}
+        <div className="flex items-center gap-4 sm:gap-6">
+          {dealer.contact.phone && (
+            <a
+              href={tel ?? undefined}
+              className="text-right text-sm font-semibold tracking-wide text-white/80 transition hover:text-white sm:text-base"
+            >
+              <span className="hidden text-[10px] uppercase tracking-[0.3em] text-white/40 sm:block">
+                Contactez-nous
+              </span>
+              {dealer.contact.phone}
+            </a>
+          )}
+          <CloseToInventory href={INVENTORY_URL} />
+        </div>
       </header>
 
       <div className="grid flex-1 lg:grid-cols-[1.15fr_1fr]">
-        {/* LEFT — single hero photo, title + price slab overlaid. */}
-        <section className="relative min-h-[42vh] overflow-hidden lg:min-h-0">
-          {hero && (
-            <Image
-              src={hero}
-              alt={title}
-              fill
-              priority
-              unoptimized
-              className="object-cover"
-              sizes="(min-width: 1024px) 55vw, 100vw"
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e0f] via-[#0e0e0f]/40 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
-            <h1 className="text-3xl font-bold uppercase leading-[0.95] tracking-tight sm:text-5xl">
-              {title}
-            </h1>
-            <p className="mt-4">
-              <span className="inline-block bg-[#ed1c24] px-4 py-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
-                {displayPrice(vehicle.priceCad)}
-              </span>
-            </p>
-            <dl className="mt-4 flex flex-wrap gap-2">
-              {specs(vehicle).map(([label, value]) => (
-                <div
-                  key={label}
-                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 backdrop-blur-sm"
-                >
-                  <dt className="inline text-[10px] uppercase tracking-widest text-white/45">
-                    {label}&nbsp;
-                  </dt>
-                  <dd className="inline text-sm font-semibold text-white">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+        {/* LEFT — photo gallery, title + price slab overlaid. */}
+        <section className="relative flex min-h-[56vh] min-w-0 flex-col lg:min-h-0 lg:overflow-hidden">
+          <PhotoGallery srcs={row.photos.map(photoSrc)} alt={title}>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e0f] via-[#0e0e0f]/40 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
+              <h1 className="text-3xl font-bold uppercase leading-[0.95] tracking-tight sm:text-5xl">
+                {title}
+              </h1>
+              <p className="mt-4">
+                <span className="inline-block bg-[#ed1c24] px-4 py-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
+                  {displayPrice(vehicle.priceCad)}
+                </span>
+              </p>
+              <dl className="mt-4 flex flex-wrap gap-2">
+                {specs(vehicle).map(([label, value]) => (
+                  <div
+                    key={label}
+                    className="rounded-full border border-white/15 bg-white/5 px-3 py-1 backdrop-blur-sm"
+                  >
+                    <dt className="inline text-[10px] uppercase tracking-widest text-white/45">
+                      {label}&nbsp;
+                    </dt>
+                    <dd className="inline text-sm font-semibold text-white">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </PhotoGallery>
         </section>
 
         {/* RIGHT — contact panel. */}

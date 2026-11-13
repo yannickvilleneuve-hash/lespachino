@@ -27,6 +27,11 @@ export function VehicleCard({ row }: { row: SnapshotVehicle }) {
           <span className="absolute left-0 top-0 bg-black/70 px-2 py-1 text-[10px] font-semibold uppercase tracking-widest text-white/70">
             {v.isNew ? "Neuf" : "Usagé"}
           </span>
+          {row.photos.length > 1 && (
+            <span className="absolute bottom-0 right-0 bg-black/70 px-2 py-1 text-[10px] font-semibold uppercase tracking-widest text-white/70">
+              {row.photos.length} photos
+            </span>
+          )}
         </div>
         <div className="p-4">
           <h2 className="text-lg font-bold uppercase leading-tight tracking-tight text-white">
