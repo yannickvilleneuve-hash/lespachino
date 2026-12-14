@@ -1,0 +1,80 @@
+import { DAILY_BUDGET_MICROS, FRENCH_LANGUAGE, QUEBEC_GEO_TARGET } from "./constants";
+import type { ObservedState } from "./types";
+
+export interface CampaignCheck {
+  /** Divergences qui bloquent créations et activations. */
+  violations: string[];
+  /** Risque de dépense non prévue: justifie une pause de sécurité. */
+  critical: boolean;
+}
+
+export function checkCampaign(
+  observed: ObservedState,
+  expected: { customerId: string; campaignId: string; cpcCeilingMicros: number },
+): CampaignCheck {
+  const { account, campaign } = observed;
+  const violations: string[] = [];
+  let critical = false;
+  const bad = (msg: string, isCritical = false) => {
+    violations.push(msg);
+    critical ||= isCritical;
+  };
+
+  if (account.customerId !== expected.customerId) bad("compte client différent de la configuration");
+  if (campaign.id !== expected.campaignId) bad("campagne différente de la configuration");
+  if (account.currencyCode !== "CAD") bad(`devise du compte ${account.currencyCode}, CAD attendu`, true);
+
+  const budget = campaign.budget;
+  if (budget.amountMicros !== DAILY_BUDGET_MICROS) {
+    bad(
+      `budget quotidien ${(budget.amountMicros / 1e6).toFixed(2)} CAD, 9.86 attendu`,
+      budget.amountMicros > DAILY_BUDGET_MICROS,
+    );
+  }
+  if (budget.explicitlyShared || budget.referenceCount > 1) bad("budget partagé avec d'autres campagnes", true);
+  if (budget.period !== "DAILY") bad(`période de budget ${budget.period}, DAILY attendu`, true);
+
+  if (campaign.channelType !== "SEARCH") bad(`type de campagne ${campaign.channelType}, SEARCH attendu`, true);
+  if (campaign.status === "REMOVED") bad("campagne supprimée");
+  if (!campaign.targetGoogleSearch) bad("la recherche Google n'est pas ciblée");
+  if (campaign.targetSearchNetwork) bad("partenaires du réseau de recherche activés", true);
+  if (campaign.targetContentNetwork) bad("réseau Display activé", true);
+  if (campaign.targetPartnerSearchNetwork) bad("réseau de recherche partenaire activé", true);
+  if (campaign.geoTargets.length !== 1 || campaign.geoTargets[0] !== QUEBEC_GEO_TARGET) {
+    bad(`zone ciblée différente du seul Québec (${campaign.geoTargets.join(", ") || "aucune"})`, true);
+  }
+  if (campaign.positiveGeoTargetType !== "PRESENCE") {
+    bad("ciblage géographique: « présence » attendue (et non l'intérêt)");
+  }
+  if (campaign.languages.length !== 1 || campaign.languages[0] !== FRENCH_LANGUAGE) {
+    bad("langue ciblée différente du seul français");
+  }
+  if (campaign.biddingStrategyType !== "TARGET_SPEND") {
+    bad(`enchères ${campaign.biddingStrategyType}, « maximiser les clics » attendu`, true);
+  }
+  if (campaign.cpcCeilingMicros !== expected.cpcCeilingMicros) {
+    bad(
+      "plafond CPC différent de la configuration",
+      campaign.cpcCeilingMicros === null || campaign.cpcCeilingMicros > expected.cpcCeilingMicros,
+    );
+  }
+  return { violations, critical };
+}
+
+/** Réglages que l'API ne garantit pas: à vérifier à l'oeil avant activation. */
+export const MANUAL_CHECKS = [
+  "Aucun ajustement automatique du budget ni application automatique des recommandations.",
+  "Extensions « assets créés automatiquement » désactivées.",
+  "Marquage automatique (auto-tagging) activé au niveau du compte.",
+  "Moyen de paiement et limite de dépenses du compte vérifiés.",
+];
+
+/** « 2026-12-14 » dans le fuseau du compte. */
+export function localDate(now: Date, timeZone: string): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
