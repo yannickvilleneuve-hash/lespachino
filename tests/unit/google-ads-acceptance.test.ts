@@ -69,7 +69,7 @@ describe("1. installation sans secrets, off et simulation hors ligne", () => {
 
   it("off: aucune communication Google", async () => {
     const w = fixtureWorld({ GOOGLE_ADS_MODE: "off" });
-    for (const intent of ["validate", "stage", "sync", "activate"] as const) {
+    for (const intent of ["plan", "validate", "stage", "sync", "activate"] as const) {
       expect((await runGoogleAds(w.deps, intent)).status).toBe("skipped");
     }
     expect(w.gateway.reads).toBe(0);

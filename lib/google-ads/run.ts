@@ -55,7 +55,6 @@ const result = (status: RunResult["status"], message: string, extra: Partial<Run
 /** Ce que le mode configuré autorise réellement pour cette intention. */
 function effectiveIntent(cfg: AdsConfig, intent: Intent): { writes: boolean; refusal: string | null } {
   if (intent === "plan") return { writes: false, refusal: null };
-  if (cfg.mode === "off") return { writes: false, refusal: "GOOGLE_ADS_MODE=off: aucune communication Google" };
   if (intent === "validate") return { writes: false, refusal: null };
   if (cfg.mode !== "stage" && cfg.mode !== "live") {
     return { writes: false, refusal: `GOOGLE_ADS_MODE=${cfg.mode}: aucune écriture` };
@@ -68,7 +67,8 @@ function effectiveIntent(cfg: AdsConfig, intent: Intent): { writes: boolean; ref
 
 export async function runGoogleAds(deps: Deps, intent: Intent): Promise<RunResult> {
   const { config: cfg, store } = deps;
-  if (intent !== "plan" && cfg.mode === "off") return result("skipped", "GOOGLE_ADS_MODE=off: aucune communication Google");
+  // Vrai aussi pour `plan`: en mode off, rien n'est lu chez Google.
+  if (cfg.mode === "off") return result("skipped", "GOOGLE_ADS_MODE=off: aucune communication Google");
   const { writes, refusal } = effectiveIntent(cfg, intent);
   if (refusal) return result("skipped", refusal);
   if (intent === "sync" && cfg.mode === "stage") intent = "stage";

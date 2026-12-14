@@ -125,10 +125,18 @@ async function loop(cfg: AdsConfig) {
     });
   const active = cfg.mode === "stage" || cfg.mode === "live";
   log(`[google-ads] démarré — mode=${cfg.mode} intervalle=${cfg.intervalSec}s catalogue périmé après ${staleThresholdSec()}s`);
-  if (!active) log("[google-ads] mode sans écriture: le processus reste au repos.");
+  if (!active && cfg.mode !== "pause") log("[google-ads] mode sans écriture: le processus reste au repos.");
   const deps = active ? realDeps(cfg) : null;
   while (!stop.signal.aborted) {
     const started = Date.now();
+    if (cfg.mode === "pause") {
+      // Arrêt d'urgence configuré: vérifié à chaque passage.
+      try {
+        await emergencyStop(cfg);
+      } catch (err) {
+        log(`[google-ads] PAUSE IMPOSSIBLE, suspendre à la main: ${redact((err as Error).message)}`);
+      }
+    }
     if (deps) {
       try {
         await cycle(cfg, deps);
@@ -152,6 +160,13 @@ async function loop(cfg: AdsConfig) {
     await sleep(Math.max(1000, cfg.intervalSec * 1000 - (Date.now() - started)));
   }
   log("[google-ads] arrêté proprement.");
+}
+
+async function emergencyStop(cfg: AdsConfig): Promise<boolean> {
+  const supabase = createAdminClient();
+  const outcome = await pauseCampaign({ config: cfg, gateway: restGateway(cfg), store: supabaseStore(supabase), now: () => new Date(), log });
+  log(outcome.message);
+  return outcome.confirmed;
 }
 
 export async function main(argv: string[]): Promise<number> {
@@ -183,6 +198,10 @@ export async function main(argv: string[]): Promise<number> {
     case "sync":
     case "activate": {
       if (command === "sync" && !args.includes("--once")) throw new Error("sync exige --once (sinon: loop)");
+      if (command === "sync" && cfg.mode === "pause") {
+        confirmTarget(cfg, args);
+        return (await emergencyStop(cfg)) ? 0 : 1;
+      }
       if (cfg.mode === "off") {
         log("GOOGLE_ADS_MODE=off: rien à faire.");
         return command === "sync" ? 0 : 1;
@@ -196,10 +215,7 @@ export async function main(argv: string[]): Promise<number> {
     case "pause": {
       // Arrêt d'urgence: fonctionne quel que soit le mode configuré.
       confirmTarget(cfg, args);
-      const supabase = createAdminClient();
-      const outcome = await pauseCampaign({ config: cfg, gateway: restGateway(cfg), store: supabaseStore(supabase), now: () => new Date(), log });
-      log(outcome.message);
-      return outcome.confirmed ? 0 : 1;
+      return (await emergencyStop(cfg)) ? 0 : 1;
     }
     case "resume": {
       confirmTarget(cfg, args);
