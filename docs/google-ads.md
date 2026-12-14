@@ -55,17 +55,20 @@ catalog_vehicle + catalog_sync ──► état désiré ──► écart avec Go
 - **Jamais:** créer une campagne, modifier un budget, activer la campagne,
   supprimer quoi que ce soit.
 - **Vos gestes à la main sont respectés:** pause, suppression ou texte modifié
-  dans Google Ads ne sont pas défaits.
+  dans Google Ads ne sont pas défaits. Seule exception: une annonce au texte
+  modifié dont le **prix affiché** n'est plus bon est suspendue.
+- Un modèle corrigé sur LesPAC suspend l'ancienne annonce et en crée une dans le
+  bon groupe.
 
 ### Protections
 
 | Situation | Réaction |
 |---|---|
 | Synchro périmée, en échec, vide ou lue pendant un cycle | Tout est gelé; une alerte par incident |
-| Fiche isolée avérée retirée pendant un gel | Son annonce est quand même suspendue |
+| Fiche avérée retirée pendant un gel | Isolée: annonce suspendue tout de suite. En masse: après 2 h |
 | Baisse ≥ 40 % (base ≥ 5) | Gel jusqu'à confirmation par un second cycle distinct |
 | Fiche en 5xx/timeout ou photo disparue | Annonce conservée, suspendue après 24 h |
-| Panne du catalogue > 24 h (mode live) | Pause de la campagne, reprise explicite |
+| Panne du catalogue observée > 24 h (mode live) | Pause de la campagne, reprise explicite |
 | Dépense du mois ≥ 80 % / ≥ 95 % de 300 $ | Alerte / pause de la campagne jusqu'au mois suivant |
 | Budget gonflé ou partagé, Display, zone ou enchères changées | Créations et activations bloquées; pause si risque de dépense |
 | Réponse Google perdue | Relecture avant toute nouvelle création (10 min) |
@@ -93,7 +96,7 @@ Chaque commande compile d'abord le worker. Sur le serveur, cela réécrit aussi
 | `pnpm ads:plan --fixture` (`--json`, `--second-pass`) | non, aucun réseau |
 | `pnpm ads:plan --real` | non |
 | `pnpm ads:validate` | non |
-| `pnpm ads:stage --confirm-campaign <id>` | oui, en pause |
+| `pnpm ads:stage --confirm-campaign <id>` | oui, en pause (mode `stage` ou `live` exigé) |
 | `pnpm ads:sync --once --confirm-campaign <id>` | selon le mode |
 | `pnpm ads:activate --confirm-campaign <id>` | oui, active les enfants |
 | `pnpm ads:pause --confirm-campaign <id>` | pause la campagne (quel que soit le mode) |

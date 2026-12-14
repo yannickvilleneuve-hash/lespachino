@@ -28,6 +28,10 @@ export const MASS_DROP_RATIO = 0.4;
 export const MASS_DROP_MIN_BASE = 5;
 export const OUTAGE_PAUSE_MS = 24 * 3600 * 1000;
 
+/** Fiche avérée retirée: au-delà, suspendre même si le catalogue est gelé. */
+export const CONFIRMED_GONE_MAX_HOLD_MS = 2 * 3600 * 1000;
+export const PAGE_CONCURRENCY = 5;
+
 /** Délai pendant lequel une création au sort inconnu bloque toute nouvelle tentative. */
 export const UNCERTAIN_HOLD_MS = 10 * 60 * 1000;
 

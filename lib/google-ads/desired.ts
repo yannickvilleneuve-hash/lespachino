@@ -29,7 +29,8 @@ export function finalUrlSuffix(inherited: string | null): string {
 }
 
 export const groupKeyOf = (familyKey: string) => `grp-${familyKey}`;
-export const adKeyOf = (vehicleId: string) => `ad-${vehicleId}`;
+/** La famille fait partie de la clé: un modèle corrigé change d'annonce et de groupe. */
+export const adKeyOf = (familyKey: string, vehicleId: string) => `ad-${familyKey}-${vehicleId}`;
 
 export interface VehicleVerdict {
   record: CatalogRecord;
@@ -57,6 +58,8 @@ export interface DesiredInput {
   enabledKeys: Set<string>;
   /** Places déjà prises par des annonces conservées (fiche douteuse), par groupe. */
   occupiedSlots?: Map<string, number>;
+  /** Annonces retenues à la main (suspendues ou supprimées): sans place. */
+  heldKeys?: Set<string>;
 }
 
 export function buildDesiredState(input: DesiredInput): DesiredState {
@@ -90,7 +93,8 @@ export function buildDesiredState(input: DesiredInput): DesiredState {
 
   for (const familyKey of [...byFamily.keys()].sort()) {
     const members = byFamily.get(familyKey)!;
-    const enabled = (c: Candidate) => (input.enabledKeys.has(adKeyOf(c.id)) ? 0 : 1);
+    const key = (c: Candidate) => adKeyOf(familyKey, c.id);
+    const enabled = (c: Candidate) => (input.enabledKeys.has(key(c)) ? 0 : 1);
     members.sort(
       (a, b) =>
         enabled(a.candidate) - enabled(b.candidate) ||
@@ -102,8 +106,10 @@ export function buildDesiredState(input: DesiredInput): DesiredState {
     state.groups.push({ key: groupKey, name: `pacman · ${label}`, finalUrlSuffix: suffix, keywords: groupKeywords(label) });
 
     const free = MAX_ENABLED_RSA_PER_GROUP - (input.occupiedSlots?.get(groupKey) ?? 0);
-    members.forEach(({ candidate, content }, i) => {
-      if (i >= free) {
+    let used = 0;
+    members.forEach(({ candidate, content }) => {
+      const held = input.heldKeys?.has(key(candidate)) ?? false;
+      if (!held && used++ >= free) {
         state.queued.push({
           vehicleId: candidate.id,
           title: `${label} ${candidate.year}`,
@@ -112,7 +118,7 @@ export function buildDesiredState(input: DesiredInput): DesiredState {
         return;
       }
       state.ads.push({
-        key: adKeyOf(candidate.id),
+        key: key(candidate),
         vehicleId: candidate.id,
         groupKey,
         content,

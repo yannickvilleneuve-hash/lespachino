@@ -74,7 +74,7 @@
         "groupKey": "grp-hino-195",
         "action": "create",
         "type": "ad",
-        "key": "ad-900000001",
+        "key": "ad-hino-195-900000001",
         "content": {
           "headlines": [
             "Hino 195 2020 usagé",
@@ -95,14 +95,14 @@
         "contentHash": "57e0829d2dbca456b87a31d295f36a02",
         "status": "PAUSED",
         "reason": "camion admissible sans annonce",
-        "id": "create:ad:ad-900000001"
+        "id": "create:ad:ad-hino-195-900000001"
       },
       {
         "vehicleId": "900000002",
         "groupKey": "grp-hino-195",
         "action": "create",
         "type": "ad",
-        "key": "ad-900000002",
+        "key": "ad-hino-195-900000002",
         "content": {
           "headlines": [
             "Hino 195 2019 usagé",
@@ -123,14 +123,14 @@
         "contentHash": "de238d77a35379fad47a7c2f0ec94205",
         "status": "PAUSED",
         "reason": "camion admissible sans annonce",
-        "id": "create:ad:ad-900000002"
+        "id": "create:ad:ad-hino-195-900000002"
       },
       {
         "vehicleId": "900000003",
         "groupKey": "grp-isuzu-npr",
         "action": "create",
         "type": "ad",
-        "key": "ad-900000003",
+        "key": "ad-isuzu-npr-900000003",
         "content": {
           "headlines": [
             "Isuzu NPR 2021 usagé",
@@ -151,7 +151,7 @@
         "contentHash": "08853e7adcfb6ead299fe783dfa46ee0",
         "status": "PAUSED",
         "reason": "camion admissible sans annonce",
-        "id": "create:ad:ad-900000003"
+        "id": "create:ad:ad-isuzu-npr-900000003"
       },
       {
         "vehicleId": null,

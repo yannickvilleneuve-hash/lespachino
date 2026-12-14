@@ -51,12 +51,15 @@ export function assessHealth(
         : null;
 
   if (bad) {
-    const since = previous.unhealthySince ?? iso;
-    const reference = previous.lastGoodAt ?? since;
+    // Depuis la panne OBSERVÉE. Un catalogue périmé prouve son propre âge; un
+    // long arrêt du processus, lui, ne prouve rien sur le catalogue.
+    const since =
+      previous.unhealthySince ??
+      (snapshot.health === "stale" && snapshot.cycleId ? snapshot.cycleId : iso);
     return {
       blocked: true,
       reason: bad,
-      prolonged: now.getTime() - Date.parse(reference) > OUTAGE_PAUSE_MS,
+      prolonged: now.getTime() - Date.parse(since) > OUTAGE_PAUSE_MS,
       state: { ...previous, unhealthySince: since, incidentId: previous.incidentId ?? `catalogue:${since}` },
     };
   }

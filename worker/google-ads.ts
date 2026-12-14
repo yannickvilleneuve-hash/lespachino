@@ -206,6 +206,10 @@ export async function main(argv: string[]): Promise<number> {
         log("GOOGLE_ADS_MODE=off: rien à faire.");
         return command === "sync" ? 0 : 1;
       }
+      if (command === "stage" && cfg.mode !== "stage" && cfg.mode !== "live") {
+        log(`stage exige GOOGLE_ADS_MODE=stage ou live (actuel: ${cfg.mode}): aucune écriture.`);
+        return 1;
+      }
       confirmTarget(cfg, args);
       const intent: Intent = command;
       const result = await runGoogleAds(realDeps(command === "stage" ? { ...cfg, mode: "stage" } : cfg), intent);

@@ -37,6 +37,8 @@ export function cleanField(s: string): string {
     .trim();
 }
 
+export const PRICE_PREFIX = "Prix : ";
+
 export function formatPrice(priceCad: number): string {
   const digits = new Intl.NumberFormat("fr-CA", { maximumFractionDigits: 0 })
     .format(priceCad)
@@ -79,7 +81,7 @@ export function buildAdContent(c: Candidate, o: TextOptions): AdContent | null {
   const headlines = fit(
     [
       `${model} ${c.year} usagé`,
-      o.priceInAds ? `Prix : ${formatPrice(c.priceCad)}` : null,
+      o.priceInAds ? `${PRICE_PREFIX}${formatPrice(c.priceCad)}` : null,
       c.boxFeet ? `Fourgon de ${c.boxFeet} pieds` : null,
       dealer,
       `Camion à ${city}`,

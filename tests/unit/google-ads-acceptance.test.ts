@@ -35,7 +35,7 @@ const sync = async (w: FixtureWorld) => {
   w.nextCycle();
   return runGoogleAds(w.deps, "sync");
 };
-const ad = (w: FixtureWorld, id: string) => w.gateway.state.ads.find((a) => a.marker === `ad-${id}`)!;
+const ad = (w: FixtureWorld, id: string) => w.gateway.state.ads.find((a) => a.marker!.endsWith(`-${id}`))!;
 const group = (w: FixtureWorld, key: string) => w.gateway.state.adGroups.find((g) => g.marker === key)!;
 const record = (w: FixtureWorld, id: string) => w.catalog.records.find((r) => r.vehicle.id === id)!;
 const mutations = (w: FixtureWorld) => w.gateway.calls.filter((c) => !c.validateOnly).flatMap((c) => c.ops);
@@ -153,13 +153,13 @@ describe("3. vie du stock", () => {
     const w = await pilot();
     sell(w, HINO_A);
     const one = await sync(w);
-    expect(one.applied).toEqual([`pause:ad:ad-${HINO_A}`]);
+    expect(one.applied).toEqual([`pause:ad:ad-hino-195-${HINO_A}`]);
     expect(ad(w, HINO_B).status).toBe("ENABLED");
     expect(group(w, "grp-hino-195").status).toBe("ENABLED");
 
     sell(w, HINO_B);
     const two = await sync(w);
-    expect(two.applied.sort()).toEqual([`pause:ad:ad-${HINO_B}`, "pause:ad_group:grp-hino-195"]);
+    expect(two.applied.sort()).toEqual([`pause:ad:ad-hino-195-${HINO_B}`, "pause:ad_group:grp-hino-195"]);
     expect(group(w, "grp-isuzu-npr").status).toBe("ENABLED");
     expect(ad(w, NPR).status).toBe("ENABLED");
   });
@@ -181,7 +181,7 @@ describe("3. vie du stock", () => {
     ad(w, HINO_A).status = "PAUSED";
     const r = await sync(w);
     expect(r.applied).toEqual([]);
-    expect(r.plan!.conflicts.map((c) => c.key)).toContain(`ad-${HINO_A}`);
+    expect(r.plan!.conflicts.map((c) => c.key)).toContain(`ad-hino-195-${HINO_A}`);
     sell(w, HINO_A);
     await sync(w);
     relist(w, HINO_A);
@@ -250,7 +250,7 @@ describe("4. prix, textes et destinations", () => {
     const w = await pilot({ GOOGLE_ADS_PRICE_IN_ADS: "true" });
     record(w, HINO_A).vehicle.priceCad = 45_000;
     const r = await sync(w);
-    expect(r.applied).toEqual([`update:ad:ad-${HINO_A}`]);
+    expect(r.applied).toEqual([`update:ad:ad-hino-195-${HINO_A}`]);
     expect(ad(w, HINO_A).content.headlines).toContain("Prix : 45 000 $");
     expect(w.gateway.state.ads).toHaveLength(3);
   });
@@ -357,7 +357,7 @@ describe("5. fiabilité du catalogue", () => {
     record(w, HINO_A).vehicle.photoUrls = [];
     expect((await sync(w)).applied).toEqual([]);
     w.nextCycle(25 * 60);
-    expect((await runGoogleAds(w.deps, "sync")).applied).toEqual([`pause:ad:ad-${HINO_A}`]);
+    expect((await runGoogleAds(w.deps, "sync")).applied).toEqual([`pause:ad:ad-hino-195-${HINO_A}`]);
   });
 
   it("erreur 5xx: l'annonce reste, puis est suspendue si le doute persiste", async () => {
@@ -393,7 +393,7 @@ describe("5. fiabilité du catalogue", () => {
     const w = await pilot();
     w.catalog.sync.ok = false;
     w.pages.set(HINO_A, { kind: "withdrawn", detail: "HTTP 404" });
-    expect((await sync(w)).applied).toEqual([`pause:ad:ad-${HINO_A}`]);
+    expect((await sync(w)).applied).toEqual([`pause:ad:ad-hino-195-${HINO_A}`]);
   });
 
   it("chute massive: confirmée seulement par un second cycle distinct", async () => {
@@ -402,7 +402,7 @@ describe("5. fiabilité du catalogue", () => {
     expect((await sync(w)).applied).toEqual([]);
     // Même cycle relu: ne compte pas comme confirmation.
     expect((await runGoogleAds(w.deps, "sync")).applied).toEqual([]);
-    expect((await sync(w)).applied).toContain(`pause:ad:ad-${HINO_A}`);
+    expect((await sync(w)).applied).toContain(`pause:ad:ad-hino-195-${HINO_A}`);
     expect(ad(w, HINO_B).status).toBe("PAUSED");
   });
 
@@ -410,6 +410,7 @@ describe("5. fiabilité du catalogue", () => {
     const w = await pilot();
     await sync(w);
     w.catalog.sync.ok = false;
+    await sync(w);
     w.nextCycle(25 * 60);
     await runGoogleAds(w.deps, "sync");
     expect(w.gateway.state.campaign.status).toBe("PAUSED");

@@ -3,7 +3,7 @@ Résultat: ok — simulation: aucune mutation
 Opérations (24):
 - CRÉER groupe pacman · Hino 195 [PAUSED] — nouvelle famille en stock
 - CRÉER groupe pacman · Isuzu NPR [PAUSED] — nouvelle famille en stock
-- CRÉER annonce ad-900000001 [PAUSED] — camion admissible sans annonce
+- CRÉER annonce ad-hino-195-900000001 [PAUSED] — camion admissible sans annonce
     titre (19/30): Hino 195 2020 usagé
     titre (19/30): Fourgon de 20 pieds
     titre (21/30): Centre du camion Hino
@@ -14,7 +14,7 @@ Opérations (24):
     description (69/90): Hino 195 2020 usagé présenté par Centre du camion Hino, à Chicoutimi.
     chemin: /Hino/195
     destination: https://feeds.hinochicoutimi.com/vehicule/900000001
-- CRÉER annonce ad-900000002 [PAUSED] — camion admissible sans annonce
+- CRÉER annonce ad-hino-195-900000002 [PAUSED] — camion admissible sans annonce
     titre (19/30): Hino 195 2019 usagé
     titre (19/30): Fourgon de 18 pieds
     titre (21/30): Centre du camion Hino
@@ -25,7 +25,7 @@ Opérations (24):
     description (69/90): Hino 195 2019 usagé présenté par Centre du camion Hino, à Chicoutimi.
     chemin: /Hino/195
     destination: https://feeds.hinochicoutimi.com/vehicule/900000002
-- CRÉER annonce ad-900000003 [PAUSED] — camion admissible sans annonce
+- CRÉER annonce ad-isuzu-npr-900000003 [PAUSED] — camion admissible sans annonce
     titre (20/30): Isuzu NPR 2021 usagé
     titre (21/30): Centre du camion Hino
     titre (19/30): Camion à Chicoutimi

@@ -3,12 +3,19 @@ import { staleThresholdSec } from "@/lib/catalog/read";
 import { checkCampaign, localDate, MANUAL_CHECKS } from "./budget";
 import { readSnapshot, type CatalogReader } from "./catalog-source";
 import { requireTarget, type AdsConfig } from "./config";
-import { MASS_DROP_RATIO, SPEND_ALERT_RATIO, SPEND_PAUSE_RATIO, UNCERTAIN_HOLD_MS } from "./constants";
-import { adKeyOf, buildDesiredState, evaluateAll, groupKeyOf, type VehicleVerdict } from "./desired";
+import {
+  CONFIRMED_GONE_MAX_HOLD_MS,
+  MASS_DROP_RATIO,
+  PAGE_CONCURRENCY,
+  SPEND_ALERT_RATIO,
+  SPEND_PAUSE_RATIO,
+  UNCERTAIN_HOLD_MS,
+} from "./constants";
+import { adKeyOf, buildDesiredState, evaluateAll, type VehicleVerdict } from "./desired";
 import { AdsError, GuardError, guardMutations, type AdsGateway, type MutationOp, type WritePolicy } from "./gateway";
 import { assessHealth } from "./health";
 import type { PageChecker } from "./page-check";
-import { buildPlan, keywordResourceKey, sortOperations, type PauseCause } from "./plan";
+import { buildPlan, sortOperations, type PauseCause } from "./plan";
 import { redact } from "./redact";
 import type { JournalEntry, RunRecord, SafetyState, Scope, Store } from "./store";
 import type { ManagedResource, ObservedState, Plan, PlanOperation } from "./types";
@@ -142,22 +149,39 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
     publicOrigin: cfg.publicOrigin,
     priceInAds: cfg.priceInAds,
   });
-  for (const v of verdicts) {
-    const id = v.record.vehicle.id;
-    const needsCheck = (v.evaluation.eligible && v.content) || managedAds.has(id);
-    if (needsCheck) v.page = await deps.checkPage(`${cfg.publicOrigin}/vehicule/${encodeURIComponent(id)}`, id);
+  const toCheck = verdicts.filter(
+    (v) => (v.evaluation.eligible && v.content) || managedAds.has(v.record.vehicle.id),
+  );
+  // Par petits paquets, en renouvelant le bail: un site lent ne doit pas faire
+  // perdre le droit d'écrire les pauses.
+  for (let i = 0; i < toCheck.length; i += PAGE_CONCURRENCY) {
+    await Promise.all(
+      toCheck.slice(i, i + PAGE_CONCURRENCY).map(async (v) => {
+        const id = v.record.vehicle.id;
+        v.page = await deps.checkPage(`${cfg.publicOrigin}/vehicule/${encodeURIComponent(id)}`, id);
+      }),
+    );
+    if (writes) await store.renewLease(LEASE, owner, LEASE_TTL_MS, deps.now());
   }
 
-  const doubts: Record<string, string> = {};
+  // Catalogue illisible: on ne sait rien, les délais déjà ouverts continuent.
+  const doubts: Record<string, string> = snapshot.records.length === 0 ? { ...state.doubts } : {};
+  const goneSince: Record<string, string> = snapshot.records.length === 0 ? { ...state.goneSince } : {};
   for (const v of verdicts) {
     const id = v.record.vehicle.id;
     const doubtful = v.page?.kind === "uncertain" || (!v.evaluation.eligible && v.evaluation.category === "incomplete");
-    if (doubtful && managedAds.has(id)) doubts[id] = state.doubts[id] ?? iso;
+    if (doubtful && managedAds.has(id)) {
+      doubts[id] = state.doubts[id] ?? iso;
+      alerts.push([`doubt:${id}:${doubts[id]}`, "Fiche douteuse", `Véhicule ${id}: ${v.page?.kind === "uncertain" ? v.page.detail : "fiche incomplète"}. Annonce conservée au plus ${cfg.maxDoubtHours} h.`]);
+    }
+    const unavailable = v.page?.kind === "withdrawn" || v.page?.kind === "invalid";
+    if (unavailable && managedAds.has(id)) goneSince[id] = state.goneSince[id] ?? iso;
   }
   nextState.doubts = doubts;
+  nextState.goneSince = goneSince;
 
   const byId = new Map(verdicts.map((v) => [v.record.vehicle.id, v]));
-  const pauseCause = (vehicleId: string): PauseCause | null => {
+  const pauseCause = (vehicleId: string, key: string): PauseCause | null => {
     const v = byId.get(vehicleId);
     if (!v) return { reason: "vehicle_withdrawn", detail: "annonce absente du catalogue" };
     if (v.record.status === "sold") return { reason: "vehicle_withdrawn", detail: "annonce retirée de LesPAC" };
@@ -170,15 +194,22 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
       return { reason: "destination_unavailable", detail: `fiche douteuse depuis plus de ${cfg.maxDoubtHours} h` };
     }
     if (!v.content) return { reason: "not_eligible", detail: "annonce conforme impossible à composer" };
+    if (v.evaluation.eligible && key !== adKeyOf(v.evaluation.candidate.familyKey, vehicleId)) {
+      return { reason: "not_eligible", detail: "modèle corrigé sur LesPAC" };
+    }
     return { reason: "capacity", detail: "plus de place dans le groupe" };
   };
 
   const occupiedSlots = new Map<string, number>();
-  for (const id of Object.keys(doubts)) {
-    const prior = managedAds.get(id);
-    const ad = observed.ads.find((a) => a.resourceName === prior?.resourceName && a.status === "ENABLED");
-    const group = managed.find((m) => m.type === "ad_group" && m.resourceName === ad?.adGroupResourceName);
-    if (ad && group && !pauseCause(id)) occupiedSlots.set(group.key, (occupiedSlots.get(group.key) ?? 0) + 1);
+  const heldKeys = new Set<string>();
+  for (const prior of managed.filter((m) => m.type === "ad")) {
+    const ad = observed.ads.find((a) => a.resourceName === prior.resourceName);
+    const handPaused = ad?.status === "PAUSED" && (prior.manualHold || prior.appliedStatus === "ENABLED");
+    const refused = ad?.status === "PAUSED" && ad.approvalStatus === "DISAPPROVED";
+    if (!ad || ad.status === "REMOVED" || handPaused || refused) heldKeys.add(prior.key);
+    if (ad?.status !== "ENABLED" || !prior.vehicleId || !doubts[prior.vehicleId]) continue;
+    const group = managed.find((m) => m.type === "ad_group" && m.resourceName === ad.adGroupResourceName);
+    if (group && !pauseCause(prior.vehicleId, prior.key)) occupiedSlots.set(group.key, (occupiedSlots.get(group.key) ?? 0) + 1);
   }
 
   const enabledKeys = new Set(
@@ -190,6 +221,7 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
     verdicts,
     enabledKeys,
     occupiedSlots,
+    heldKeys,
     inheritedSuffix: observed.campaign.finalUrlSuffix ?? observed.account.finalUrlSuffix,
   });
 
@@ -200,6 +232,17 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
       .filter((j) => (j.status === "uncertain" || j.status === "pending") && now.getTime() - Date.parse(j.at) < UNCERTAIN_HOLD_MS)
       .map((j) => `${j.type}:${j.key}`),
   );
+
+  const statusIntents = new Map<string, { status: "ENABLED" | "PAUSED"; at: string }>();
+  const writtenHashes = new Set<string>();
+  for (const j of journal) {
+    if (j.status === "failed") continue;
+    if (j.contentHash) writtenHashes.add(j.contentHash);
+    const action = j.operationId.split(":")[0];
+    if (action === "pause" || action === "enable") {
+      statusIntents.set(`${j.type}:${j.key}`, { status: action === "pause" ? "PAUSED" : "ENABLED", at: j.at });
+    }
+  }
 
   const activate =
     intent === "activate" ||
@@ -214,6 +257,8 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
     pauseCause,
     uncertainKeys,
     journaledKeys,
+    statusIntents,
+    writtenHashes,
   });
 
   /* Blocages -------------------------------------------------------- */
@@ -233,7 +278,12 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
       (op) => op.action === "pause" && op.type === "ad" && byId.get(op.vehicleId ?? "")?.page?.kind === "withdrawn",
     );
     const isolated = gone.length <= Math.max(1, Math.ceil(enabledKeys.size * MASS_DROP_RATIO) - 1);
-    const allowed = new Set(isolated ? gone.map((op) => op.id) : []);
+    // En masse, on attend; mais une destination retirée depuis trop longtemps
+    // ne doit plus recevoir de clics, gel ou pas.
+    const overdue = (op: PlanOperation) =>
+      op.action === "pause" && op.type === "ad" &&
+      now.getTime() - Date.parse(goneSince[op.vehicleId ?? ""] ?? iso) >= CONFIRMED_GONE_MAX_HOLD_MS;
+    const allowed = new Set([...(isolated ? gone : []), ...plan.operations.filter(overdue)].map((op) => op.id));
     block((op) => !allowed.has(op.id), health.reason!);
   }
   if (check.violations.length > 0) block((op) => op.action === "create" || op.action === "enable", "campagne non conforme");
@@ -253,6 +303,10 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
     }
   }
 
+  // Jamais réactiver une annonce dont la correction n'a pas passé.
+  const stuck = new Set(plan.blocked.filter((b) => b.operation.action === "update").map((b) => b.operation.key));
+  block((op) => op.action === "enable" && op.type === "ad" && stuck.has(op.key), "correction de l'annonce en attente");
+
   const nowDay = iso.slice(0, 10);
   const usedToday = state.opsDay.date === nowDay ? state.opsDay.count : 0;
   const budgetLeft = Math.max(0, Math.min(cfg.maxOpsPerRun, cfg.maxOpsPerDay - usedToday));
@@ -264,6 +318,8 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
     if (++counted > budgetLeft) deferred.add(op.id);
   }
   block((op) => deferred.has(op.id), "limite de mutations atteinte: reporté au prochain passage");
+  const late = new Set(plan.blocked.filter((b) => b.operation.action === "update").map((b) => b.operation.key));
+  block((op) => op.action === "enable" && op.type === "ad" && late.has(op.key), "correction de l'annonce en attente");
   plan.operations = sortOperations(plan.operations);
 
   const campaignPause =
@@ -325,10 +381,14 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
     const pause: MutationOp = { kind: "setStatus", target: "campaign", resourceName: observed.campaign.resourceName, status: "PAUSED" };
     try {
       guardMutations([pause], policy, false);
+      // Mémorisé AVANT: une panne juste après ne doit pas effacer le blocage.
+      await store.saveState(scope, { ...state, safetyPause: nextState.safetyPause });
       await gateway.mutate([pause], { validateOnly: false });
-      const confirmed = (await gateway.readObserved()).campaign.status === "PAUSED";
       applied.push("pause:campaign");
-      alerts.push([`safety:${nextState.safetyPause!.reason}:${nextState.safetyPause!.at}`, "Campagne Google Ads suspendue par sécurité", `Motif: ${nextState.safetyPause!.reason}. Pause ${confirmed ? "confirmée" : "NON CONFIRMÉE: suspendre à la main"}.`]);
+      await alertOnce(deps, `safety:${nextState.safetyPause!.reason}:${nextState.safetyPause!.at}`, "Campagne Google Ads suspendue par sécurité", `Motif: ${nextState.safetyPause!.reason}. Vérifier dans Google Ads que la campagne est en pause.`);
+      if ((await gateway.readObserved()).campaign.status !== "PAUSED") {
+        alerts.push([`safety-unconfirmed:${iso.slice(0, 13)}`, "URGENT: pause non confirmée", "Suspendre la campagne à la main dans Google Ads."]);
+      }
     } catch (err) {
       errors.push(describe("pause:campaign", err));
       alerts.push([`safety-failed:${iso.slice(0, 13)}`, "URGENT: pause Google Ads impossible", "Suspendre la campagne à la main dans Google Ads."]);
@@ -337,6 +397,7 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
 
   const phases = [units.filter((u) => u.pause), units.filter((u) => !u.pause)];
   let lost = false;
+  const failedUpdates = new Set<string>();
   for (const [index, phase] of phases.entries()) {
     if (phase.length === 0 || lost) continue;
     // Revérification juste avant chaque lot: identité et budget ont pu changer.
@@ -355,9 +416,13 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
         lost = true;
         break;
       }
+      const enabling = unit.operations.some((o) => o.action === "enable" || o.status === "ENABLED");
+      if (unit.operations.some((o) => o.action === "enable" && o.type === "ad" && failedUpdates.has(o.key))) continue;
+      // `ads:pause` a pu passer pendant ce passage.
+      if (enabling && (await store.loadState(scope)).safetyPause) continue;
       const at = deps.now().toISOString();
       const entries: JournalEntry[] = unit.operations.map((o) => ({
-        id: randomUUID(), runId, operationId: o.id, type: o.type, key: o.key, status: "pending", error: null, requestId: null, at,
+        id: randomUUID(), runId, operationId: o.id, type: o.type, key: o.key, status: "pending", contentHash: o.contentHash ?? null, error: null, requestId: null, at,
       }));
       let sent = false;
       try {
@@ -374,6 +439,7 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
       } catch (err) {
         const failure = describe(unit.operations[0].id, err);
         errors.push(failure);
+        for (const o of unit.operations) if (o.action === "update") failedUpdates.add(o.key);
         if (sent) {
           const unknown = !(err instanceof AdsError) || err.outcomeUnknown;
           for (const e of entries) {
@@ -425,6 +491,11 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
     exclusions: [...plan.exclusions, ...plan.queued].map((e) => ({ vehicleId: e.vehicleId, reason: e.reason })),
     paused: [...rows.values()].filter((r) => r.type === "ad" && r.observedStatus === "PAUSED" && r.pauseReason).map((r) => `${r.vehicleId}: ${r.pauseReason}`),
   };
+  // `ads:pause` ou `ads:resume` ont pu écrire pendant ce passage: leur décision
+  // prime, sauf si ce passage vient de poser son propre arrêt.
+  const latest = await store.loadState(scope);
+  const raisedHere = state.safetyPause === null && nextState.safetyPause !== null;
+  if (!raisedHere) nextState.safetyPause = latest.safetyPause;
   await store.saveState(scope, nextState);
   for (const [key, subject, body] of alerts) await alertOnce(deps, key, subject, body);
 
@@ -544,5 +615,3 @@ async function persist(
   rows.set(key, row);
   await store.saveResource(row);
 }
-
-export { adKeyOf, groupKeyOf, keywordResourceKey };

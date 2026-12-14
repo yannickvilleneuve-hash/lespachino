@@ -286,6 +286,7 @@ export type Database = {
           at: string
           business_key: string
           campaign_id: string
+          content_hash: string | null
           error: string | null
           id: string
           operation_id: string
@@ -299,6 +300,7 @@ export type Database = {
           at: string
           business_key: string
           campaign_id: string
+          content_hash?: string | null
           error?: string | null
           id: string
           operation_id: string
@@ -312,6 +314,7 @@ export type Database = {
           at?: string
           business_key?: string
           campaign_id?: string
+          content_hash?: string | null
           error?: string | null
           id?: string
           operation_id?: string

@@ -49,6 +49,7 @@ CREATE TABLE public.google_ads_operations (
   resource_type text NOT NULL,
   business_key  text NOT NULL,
   status        text NOT NULL CHECK (status IN ('pending','confirmed','failed','uncertain')),
+  content_hash  text,
   error         text,
   request_id    text,
   at            timestamptz NOT NULL

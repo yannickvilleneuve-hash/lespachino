@@ -1,5 +1,6 @@
 import { contentHash } from "./desired";
 import { keywordKey } from "./keywords";
+import { PRICE_PREFIX } from "./text";
 import type {
   DesiredGroup,
   DesiredState,
@@ -35,11 +36,15 @@ export interface PlanInput {
   /** Statut des nouveaux éléments, et autorisation d'activer les existants. */
   activate: boolean;
   /** Pourquoi une annonce gérée n'est plus désirée. Null = on la garde. */
-  pauseCause: (vehicleId: string) => PauseCause | null;
+  pauseCause: (vehicleId: string, key: string) => PauseCause | null;
   /** Créations à ne pas retenter tant qu'elles ne sont pas réconciliées. */
   uncertainKeys: Set<string>;
   /** Clés pour lesquelles le journal atteste une écriture de notre part. */
   journaledKeys: Set<string>;
+  /** Changements de statut que nous avons tentés (hors refus explicites). */
+  statusIntents: Map<string, { status: RemoteStatus; at: string }>;
+  /** Empreintes que nous avons nous-mêmes tenté d'écrire. */
+  writtenHashes: Set<string>;
 }
 
 export interface PlanOutput {
@@ -112,7 +117,16 @@ export function buildPlan(input: PlanInput): PlanOutput {
       if (row.manualHold) conflicts.push({ type, key, reason: "ressource marquée mais inconnue localement: laissée en pause" });
     } else {
       row = { ...prior, observedStatus: remote.status, resourceName: remote.resourceName };
-      if (remote.status !== prior.appliedStatus) {
+      // Notre écriture, appliquée mais non enregistrée: ce n'est pas un humain.
+      const intent = input.statusIntents.get(`${type}:${key}`);
+      if (remote.status !== prior.appliedStatus && intent?.status === remote.status && intent.at > prior.lastOperationAt) {
+        row.appliedStatus = remote.status;
+        row.lastOperationAt = intent.at;
+      } else if (remote.status === prior.appliedStatus) {
+        // Tentative jamais appliquée: périmée, elle ne doit pas servir plus tard
+        // à faire passer une vraie pause manuelle pour la nôtre.
+        if (intent && intent.at > prior.lastOperationAt) row.lastOperationAt = intent.at;
+      } else {
         if (remote.status === "PAUSED") {
           row.manualHold = true;
           row.appliedStatus = "PAUSED";
@@ -220,9 +234,16 @@ export function buildPlan(input: PlanInput): PlanOutput {
     }
     const remoteHash = contentHash(remote.content);
     const row = reconcile("ad", ad.key, remote, ad.vehicleId, remoteHash);
+    // Contenu que nous avons écrit (ou voulu) sans pouvoir le noter: à nous.
+    if (remoteHash === ad.hash || input.writtenHashes.has(remoteHash)) row.contentHash = remoteHash;
     const editedByHand = row.contentHash !== null && row.contentHash !== remoteHash;
+    const shownPrice = remote.content.headlines.find((h) => h.startsWith(PRICE_PREFIX));
+    const stalePrice = shownPrice !== undefined && !ad.content.headlines.includes(shownPrice);
     if (editedByHand) {
       conflicts.push({ type: "ad", key: ad.key, reason: "texte modifié dans Google Ads: non réécrit" });
+      if (stalePrice && remote.status === "ENABLED") {
+        op({ action: "pause", type: "ad", key: ad.key, vehicleId: ad.vehicleId, groupKey: ad.groupKey, status: "PAUSED", resourceName: remote.resourceName, pauseReason: "price_stale", reason: "prix affiché périmé" });
+      }
     } else if (remoteHash !== ad.hash) {
       op({ action: "update", type: "ad", key: ad.key, vehicleId: ad.vehicleId, groupKey: ad.groupKey, content: ad.content, contentHash: ad.hash, resourceName: remote.resourceName, adResourceName: remote.adResourceName, reason: "contenu de l'annonce changé" });
     }
@@ -240,7 +261,7 @@ export function buildPlan(input: PlanInput): PlanOutput {
     const remote = findAd(prior.key);
     if (!remote) continue;
     const row = reconcile("ad", prior.key, remote, prior.vehicleId, prior.contentHash);
-    const cause = prior.vehicleId ? input.pauseCause(prior.vehicleId) : null;
+    const cause = prior.vehicleId ? input.pauseCause(prior.vehicleId, prior.key) : null;
     if (!cause) {
       // Fiche douteuse, sous le délai de grâce: l'annonce reste.
       if (remote.status === "ENABLED") {

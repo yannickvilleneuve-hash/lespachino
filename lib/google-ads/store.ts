@@ -9,6 +9,8 @@ export interface SafetyState {
   pilotActivatedAt: string | null;
   /** Fiches douteuses: véhicule → depuis quand. */
   doubts: Record<string, string>;
+  /** Destinations avérées indisponibles: véhicule → depuis quand. */
+  goneSince: Record<string, string>;
   opsDay: { date: string; count: number };
   /** Dernier passage, pour le rapport hebdomadaire. */
   lastRun: { at: string; lastReliableSync: string | null; exclusions: Array<{ vehicleId: string; reason: string }>; paused: string[] } | null;
@@ -19,6 +21,7 @@ export const emptyState = (): SafetyState => ({
   safetyPause: null,
   pilotActivatedAt: null,
   doubts: {},
+  goneSince: {},
   opsDay: { date: "", count: 0 },
   lastRun: null,
 });
@@ -31,6 +34,8 @@ export interface JournalEntry {
   type: ResourceType | "campaign";
   key: string;
   status: "pending" | "confirmed" | "failed" | "uncertain";
+  /** Empreinte que l'écriture visait, pour la reconnaître après une panne. */
+  contentHash: string | null;
   error: string | null;
   requestId: string | null;
   at: string;
