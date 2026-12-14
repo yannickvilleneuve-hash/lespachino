@@ -1,0 +1,69 @@
+Résultat: ok — simulation: aucune mutation
+
+Opérations (24):
+- CRÉER groupe pacman · Hino 195 [PAUSED] — nouvelle famille en stock
+- CRÉER groupe pacman · Isuzu NPR [PAUSED] — nouvelle famille en stock
+- CRÉER annonce ad-900000001 [PAUSED] — camion admissible sans annonce
+    titre (19/30): Hino 195 2020 usagé
+    titre (19/30): Fourgon de 20 pieds
+    titre (21/30): Centre du camion Hino
+    titre (19/30): Camion à Chicoutimi
+    titre (26/30): Voir les photos et le prix
+    description (64/90): Consultez les photos et les détails de ce Hino 195 à Chicoutimi.
+    description (79/90): Demandez une soumission ou appelez notre équipe pour vérifier la disponibilité.
+    description (69/90): Hino 195 2020 usagé présenté par Centre du camion Hino, à Chicoutimi.
+    chemin: /Hino/195
+    destination: https://feeds.hinochicoutimi.com/vehicule/900000001
+- CRÉER annonce ad-900000002 [PAUSED] — camion admissible sans annonce
+    titre (19/30): Hino 195 2019 usagé
+    titre (19/30): Fourgon de 18 pieds
+    titre (21/30): Centre du camion Hino
+    titre (19/30): Camion à Chicoutimi
+    titre (26/30): Voir les photos et le prix
+    description (64/90): Consultez les photos et les détails de ce Hino 195 à Chicoutimi.
+    description (79/90): Demandez une soumission ou appelez notre équipe pour vérifier la disponibilité.
+    description (69/90): Hino 195 2019 usagé présenté par Centre du camion Hino, à Chicoutimi.
+    chemin: /Hino/195
+    destination: https://feeds.hinochicoutimi.com/vehicule/900000002
+- CRÉER annonce ad-900000003 [PAUSED] — camion admissible sans annonce
+    titre (20/30): Isuzu NPR 2021 usagé
+    titre (21/30): Centre du camion Hino
+    titre (19/30): Camion à Chicoutimi
+    titre (26/30): Voir les photos et le prix
+    titre (28/30): Isuzu NPR usagé à Chicoutimi
+    description (65/90): Consultez les photos et les détails de ce Isuzu NPR à Chicoutimi.
+    description (79/90): Demandez une soumission ou appelez notre équipe pour vérifier la disponibilité.
+    description (70/90): Isuzu NPR 2021 usagé présenté par Centre du camion Hino, à Chicoutimi.
+    chemin: /Isuzu/NPR
+    destination: https://feeds.hinochicoutimi.com/vehicule/900000003
+- CRÉER mot-clé [hino 195 à vendre] [PAUSED] — mot-clé du nouveau groupe
+- CRÉER mot-clé [hino 195 usagé] [PAUSED] — mot-clé du nouveau groupe
+- CRÉER mot-clé "hino 195 à vendre" [PAUSED] — mot-clé du nouveau groupe
+- CRÉER mot-clé "hino 195 usagé" [PAUSED] — mot-clé du nouveau groupe
+- CRÉER mot-clé [isuzu npr à vendre] [PAUSED] — mot-clé du nouveau groupe
+- CRÉER mot-clé [isuzu npr usagé] [PAUSED] — mot-clé du nouveau groupe
+- CRÉER mot-clé "isuzu npr à vendre" [PAUSED] — mot-clé du nouveau groupe
+- CRÉER mot-clé "isuzu npr usagé" [PAUSED] — mot-clé du nouveau groupe
+- CRÉER exclusion "camion à louer" — exclusion de campagne
+- CRÉER exclusion "camion jouet" — exclusion de campagne
+- CRÉER exclusion "camion miniature" — exclusion de campagne
+- CRÉER exclusion "emploi chauffeur" — exclusion de campagne
+- CRÉER exclusion "location de camion" — exclusion de campagne
+- CRÉER exclusion "manuel atelier" — exclusion de campagne
+- CRÉER exclusion "manuel d'atelier" — exclusion de campagne
+- CRÉER exclusion "offre d'emploi" — exclusion de campagne
+- CRÉER exclusion "offre emploi" — exclusion de campagne
+- CRÉER exclusion "pièces détachées" — exclusion de campagne
+- CRÉER exclusion "pièces usagées" — exclusion de campagne
+
+Fiches exclues (4):
+- 900000004 « Ford Transit 2022 »: marque hors pilote (Ford)
+- 900000005 « Hino L6 2027 neuf »: véhicule neuf
+- 900000006 « Fourgon de 20 pieds seul »: pas un véhicule (catégorie pièces, boîte ou remorque)
+- 900000007 « Isuzu NRR 2018 »: prix à discuter
+
+À vérifier à la main dans Google Ads:
+- Aucun ajustement automatique du budget ni application automatique des recommandations.
+- Extensions « assets créés automatiquement » désactivées.
+- Marquage automatique (auto-tagging) activé au niveau du compte.
+- Moyen de paiement et limite de dépenses du compte vérifiés.

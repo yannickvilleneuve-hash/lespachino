@@ -1,0 +1,46 @@
+Google Ads — semaine du 2026-12-07 au 2026-12-13
+
+RÉSULTATS DE LA SEMAINE
+Dépense: 44.40 $
+Cumul du mois: 92.50 $
+Impressions: 576
+Clics: 24
+CTR: 4.17 %
+CPC moyen: 1.85 $
+Demandes attribuées (formulaire, avec consentement): 2
+Coût par demande: 22.20 $
+Clics sur le téléphone (pas des appels confirmés): 1
+Appels mesurés par Google: indisponible
+Conversions selon Google (mesure distincte): 0
+
+PAR MODÈLE ET PAR FICHE
+- Fiche Hino 195 2020 (fictif 900000001): 22.20 $, 12 clics, demandes: 1
+- Fiche Hino 195 2019 (fictif 900000002): 14.80 $, 8 clics, demandes: 0
+- Fiche Isuzu NPR 2021 (fictif 900000003): 7.40 $, 4 clics, demandes: 1
+- Modèle pacman · Hino 195: 37.00 $, 20 clics, 480 impressions
+- Modèle pacman · Isuzu NPR: 7.40 $, 4 clics, 96 impressions
+- Non attribué: 0.00 $, demandes: 0
+
+REQUÊTES COÛTEUSES SANS CONVERSION (À EXAMINER, AUCUNE EXCLUSION AUTOMATIQUE)
+- « camion cube 20 pieds (fictif) »: 7.40 $, 4 clics
+
+REFUS GOOGLE
+aucun
+
+ANNONCES SUSPENDUES
+aucune
+
+FICHES EXCLUES
+- Ford Transit 2020 (fictif 900000004): marque hors pilote (Ford)
+- Hino L6 2027 (fictif 900000005): véhicule neuf
+- Autre  2020 (fictif 900000006): pas un véhicule (catégorie pièces, boîte ou remorque)
+- Isuzu NRR 2018 (fictif 900000007): prix à discuter
+
+SYNCHRONISATION
+Dernière synchronisation fiable: 2026-12-14T13:55:00.000Z
+
+ACTIONS RECOMMANDÉES
+- Examiner les requêtes coûteuses avant d'ajouter une exclusion.
+
+Requêtes génériques à envisager plus tard (page filtrée requise): camion cube 20 pieds; camion fourgon usagé saguenay; camion commercial usagé chicoutimi.
+Les coûts Google sont retardés et la dépense d'une journée peut dépasser la moyenne.

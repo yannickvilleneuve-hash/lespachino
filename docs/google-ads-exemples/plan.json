@@ -1,0 +1,440 @@
+{
+  "status": "ok",
+  "message": "simulation: aucune mutation",
+  "plan": {
+    "operations": [
+      {
+        "vehicleId": null,
+        "groupKey": "grp-hino-195",
+        "action": "create",
+        "type": "ad_group",
+        "key": "grp-hino-195",
+        "group": {
+          "key": "grp-hino-195",
+          "name": "pacman · Hino 195",
+          "finalUrlSuffix": "utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&gads_ag={adgroupid}&gads_ad={creative}",
+          "keywords": [
+            {
+              "text": "hino 195 à vendre",
+              "matchType": "EXACT"
+            },
+            {
+              "text": "hino 195 à vendre",
+              "matchType": "PHRASE"
+            },
+            {
+              "text": "hino 195 usagé",
+              "matchType": "EXACT"
+            },
+            {
+              "text": "hino 195 usagé",
+              "matchType": "PHRASE"
+            }
+          ]
+        },
+        "status": "PAUSED",
+        "reason": "nouvelle famille en stock",
+        "id": "create:ad_group:grp-hino-195"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-isuzu-npr",
+        "action": "create",
+        "type": "ad_group",
+        "key": "grp-isuzu-npr",
+        "group": {
+          "key": "grp-isuzu-npr",
+          "name": "pacman · Isuzu NPR",
+          "finalUrlSuffix": "utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&gads_ag={adgroupid}&gads_ad={creative}",
+          "keywords": [
+            {
+              "text": "isuzu npr à vendre",
+              "matchType": "EXACT"
+            },
+            {
+              "text": "isuzu npr à vendre",
+              "matchType": "PHRASE"
+            },
+            {
+              "text": "isuzu npr usagé",
+              "matchType": "EXACT"
+            },
+            {
+              "text": "isuzu npr usagé",
+              "matchType": "PHRASE"
+            }
+          ]
+        },
+        "status": "PAUSED",
+        "reason": "nouvelle famille en stock",
+        "id": "create:ad_group:grp-isuzu-npr"
+      },
+      {
+        "vehicleId": "900000001",
+        "groupKey": "grp-hino-195",
+        "action": "create",
+        "type": "ad",
+        "key": "ad-900000001",
+        "content": {
+          "headlines": [
+            "Hino 195 2020 usagé",
+            "Fourgon de 20 pieds",
+            "Centre du camion Hino",
+            "Camion à Chicoutimi",
+            "Voir les photos et le prix"
+          ],
+          "descriptions": [
+            "Consultez les photos et les détails de ce Hino 195 à Chicoutimi.",
+            "Demandez une soumission ou appelez notre équipe pour vérifier la disponibilité.",
+            "Hino 195 2020 usagé présenté par Centre du camion Hino, à Chicoutimi."
+          ],
+          "path1": "Hino",
+          "path2": "195",
+          "finalUrl": "https://feeds.hinochicoutimi.com/vehicule/900000001"
+        },
+        "contentHash": "57e0829d2dbca456b87a31d295f36a02",
+        "status": "PAUSED",
+        "reason": "camion admissible sans annonce",
+        "id": "create:ad:ad-900000001"
+      },
+      {
+        "vehicleId": "900000002",
+        "groupKey": "grp-hino-195",
+        "action": "create",
+        "type": "ad",
+        "key": "ad-900000002",
+        "content": {
+          "headlines": [
+            "Hino 195 2019 usagé",
+            "Fourgon de 18 pieds",
+            "Centre du camion Hino",
+            "Camion à Chicoutimi",
+            "Voir les photos et le prix"
+          ],
+          "descriptions": [
+            "Consultez les photos et les détails de ce Hino 195 à Chicoutimi.",
+            "Demandez une soumission ou appelez notre équipe pour vérifier la disponibilité.",
+            "Hino 195 2019 usagé présenté par Centre du camion Hino, à Chicoutimi."
+          ],
+          "path1": "Hino",
+          "path2": "195",
+          "finalUrl": "https://feeds.hinochicoutimi.com/vehicule/900000002"
+        },
+        "contentHash": "de238d77a35379fad47a7c2f0ec94205",
+        "status": "PAUSED",
+        "reason": "camion admissible sans annonce",
+        "id": "create:ad:ad-900000002"
+      },
+      {
+        "vehicleId": "900000003",
+        "groupKey": "grp-isuzu-npr",
+        "action": "create",
+        "type": "ad",
+        "key": "ad-900000003",
+        "content": {
+          "headlines": [
+            "Isuzu NPR 2021 usagé",
+            "Centre du camion Hino",
+            "Camion à Chicoutimi",
+            "Voir les photos et le prix",
+            "Isuzu NPR usagé à Chicoutimi"
+          ],
+          "descriptions": [
+            "Consultez les photos et les détails de ce Isuzu NPR à Chicoutimi.",
+            "Demandez une soumission ou appelez notre équipe pour vérifier la disponibilité.",
+            "Isuzu NPR 2021 usagé présenté par Centre du camion Hino, à Chicoutimi."
+          ],
+          "path1": "Isuzu",
+          "path2": "NPR",
+          "finalUrl": "https://feeds.hinochicoutimi.com/vehicule/900000003"
+        },
+        "contentHash": "08853e7adcfb6ead299fe783dfa46ee0",
+        "status": "PAUSED",
+        "reason": "camion admissible sans annonce",
+        "id": "create:ad:ad-900000003"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-hino-195",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-hino-195|EXACT|hino 195 à vendre",
+        "keyword": {
+          "text": "hino 195 à vendre",
+          "matchType": "EXACT"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-hino-195|EXACT|hino 195 à vendre"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-hino-195",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-hino-195|EXACT|hino 195 usagé",
+        "keyword": {
+          "text": "hino 195 usagé",
+          "matchType": "EXACT"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-hino-195|EXACT|hino 195 usagé"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-hino-195",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-hino-195|PHRASE|hino 195 à vendre",
+        "keyword": {
+          "text": "hino 195 à vendre",
+          "matchType": "PHRASE"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-hino-195|PHRASE|hino 195 à vendre"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-hino-195",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-hino-195|PHRASE|hino 195 usagé",
+        "keyword": {
+          "text": "hino 195 usagé",
+          "matchType": "PHRASE"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-hino-195|PHRASE|hino 195 usagé"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-isuzu-npr",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-isuzu-npr|EXACT|isuzu npr à vendre",
+        "keyword": {
+          "text": "isuzu npr à vendre",
+          "matchType": "EXACT"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-isuzu-npr|EXACT|isuzu npr à vendre"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-isuzu-npr",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-isuzu-npr|EXACT|isuzu npr usagé",
+        "keyword": {
+          "text": "isuzu npr usagé",
+          "matchType": "EXACT"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-isuzu-npr|EXACT|isuzu npr usagé"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-isuzu-npr",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-isuzu-npr|PHRASE|isuzu npr à vendre",
+        "keyword": {
+          "text": "isuzu npr à vendre",
+          "matchType": "PHRASE"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-isuzu-npr|PHRASE|isuzu npr à vendre"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-isuzu-npr",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-isuzu-npr|PHRASE|isuzu npr usagé",
+        "keyword": {
+          "text": "isuzu npr usagé",
+          "matchType": "PHRASE"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-isuzu-npr|PHRASE|isuzu npr usagé"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|camion à louer",
+        "keyword": {
+          "text": "camion à louer",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|camion à louer"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|camion jouet",
+        "keyword": {
+          "text": "camion jouet",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|camion jouet"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|camion miniature",
+        "keyword": {
+          "text": "camion miniature",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|camion miniature"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|emploi chauffeur",
+        "keyword": {
+          "text": "emploi chauffeur",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|emploi chauffeur"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|location de camion",
+        "keyword": {
+          "text": "location de camion",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|location de camion"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|manuel atelier",
+        "keyword": {
+          "text": "manuel atelier",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|manuel atelier"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|manuel d'atelier",
+        "keyword": {
+          "text": "manuel d'atelier",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|manuel d'atelier"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|offre d'emploi",
+        "keyword": {
+          "text": "offre d'emploi",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|offre d'emploi"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|offre emploi",
+        "keyword": {
+          "text": "offre emploi",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|offre emploi"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|pièces détachées",
+        "keyword": {
+          "text": "pièces détachées",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|pièces détachées"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|pièces usagées",
+        "keyword": {
+          "text": "pièces usagées",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|pièces usagées"
+      }
+    ],
+    "blocked": [],
+    "conflicts": [],
+    "exclusions": [
+      {
+        "vehicleId": "900000004",
+        "title": "Ford Transit 2022",
+        "reason": "marque hors pilote (Ford)"
+      },
+      {
+        "vehicleId": "900000005",
+        "title": "Hino L6 2027 neuf",
+        "reason": "véhicule neuf"
+      },
+      {
+        "vehicleId": "900000006",
+        "title": "Fourgon de 20 pieds seul",
+        "reason": "pas un véhicule (catégorie pièces, boîte ou remorque)"
+      },
+      {
+        "vehicleId": "900000007",
+        "title": "Isuzu NRR 2018",
+        "reason": "prix à discuter"
+      }
+    ],
+    "queued": [],
+    "notes": []
+  },
+  "errors": []
+}
