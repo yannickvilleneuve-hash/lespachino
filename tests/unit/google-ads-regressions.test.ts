@@ -170,6 +170,45 @@ describe("stage ne contourne pas le mode configuré", () => {
   });
 });
 
+describe("les commandes respectent le mode configuré", () => {
+  const run = async (mode: string, argv: string[]) => {
+    for (const [k, v] of Object.entries({
+      GOOGLE_ADS_MODE: mode,
+      GOOGLE_ADS_ALLOW_ENABLE: "true",
+      GOOGLE_ADS_CUSTOMER_ID: "1111111111",
+      GOOGLE_ADS_CAMPAIGN_ID: "222222",
+      GOOGLE_ADS_CLIENT_ID: "fictif",
+      GOOGLE_ADS_CLIENT_SECRET: "fictif",
+      GOOGLE_ADS_REFRESH_TOKEN: "fictif",
+      NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:9",
+      SUPABASE_SERVICE_ROLE_KEY: "fictif",
+    })) vi.stubEnv(k, v);
+    const out = vi.spyOn(console, "log").mockImplementation(() => {});
+    const network = vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("réseau interdit"));
+    const code = await main([...argv, "--confirm-campaign", "222222"]);
+    const text = out.mock.calls.join(" ");
+    const calls = network.mock.calls.length;
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+    return { code, text, calls };
+  };
+
+  it.each(["plan", "validate", "stage", "pause"])("activate en mode %s: rien", async (mode) => {
+    const r = await run(mode, ["activate"]);
+    expect(r).toMatchObject({ code: 1, calls: 0 });
+  });
+
+  it.each(["plan", "validate"])("sync en mode %s: rien", async (mode) => {
+    const r = await run(mode, ["sync", "--once"]);
+    expect(r.calls).toBe(0);
+    expect(r.text).toContain("aucune écriture");
+  });
+
+  it("resume en mode off: aucune communication", async () => {
+    expect(await run("off", ["resume"])).toMatchObject({ code: 1, calls: 0 });
+  });
+});
+
 describe("bail, doutes et pannes", () => {
   it("des fiches lentes ne font pas expirer le verrou", async () => {
     const w = fixtureWorld({ GOOGLE_ADS_MODE: "stage" });

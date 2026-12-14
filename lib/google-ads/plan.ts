@@ -119,13 +119,15 @@ export function buildPlan(input: PlanInput): PlanOutput {
       row = { ...prior, observedStatus: remote.status, resourceName: remote.resourceName };
       // Notre écriture, appliquée mais non enregistrée: ce n'est pas un humain.
       const intent = input.statusIntents.get(`${type}:${key}`);
-      if (remote.status !== prior.appliedStatus && intent?.status === remote.status && intent.at > prior.lastOperationAt) {
+      // Comparer des instants: Postgres et JavaScript n'écrivent pas les dates pareil.
+      const fresh = intent !== undefined && Date.parse(intent.at) > Date.parse(prior.lastOperationAt);
+      if (remote.status !== prior.appliedStatus && fresh && intent.status === remote.status) {
         row.appliedStatus = remote.status;
         row.lastOperationAt = intent.at;
       } else if (remote.status === prior.appliedStatus) {
         // Tentative jamais appliquée: périmée, elle ne doit pas servir plus tard
         // à faire passer une vraie pause manuelle pour la nôtre.
-        if (intent && intent.at > prior.lastOperationAt) row.lastOperationAt = intent.at;
+        if (fresh) row.lastOperationAt = intent.at;
       } else {
         if (remote.status === "PAUSED") {
           row.manualHold = true;

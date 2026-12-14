@@ -222,6 +222,10 @@ export async function main(argv: string[]): Promise<number> {
       return (await emergencyStop(cfg)) ? 0 : 1;
     }
     case "resume": {
+      if (cfg.mode === "off") {
+        log("GOOGLE_ADS_MODE=off: aucune communication Google.");
+        return 1;
+      }
       confirmTarget(cfg, args);
       const supabase = createAdminClient();
       const outcome = await resumeCampaign({ config: cfg, gateway: restGateway(cfg), store: supabaseStore(supabase), now: () => new Date(), log });
