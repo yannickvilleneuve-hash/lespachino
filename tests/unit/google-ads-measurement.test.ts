@@ -7,7 +7,7 @@ let ip = 0;
 const inserts: Array<{ table: string; row: Record<string, unknown> }> = [];
 let leadError: { message: string } | null = null;
 let attributionThrows = false;
-const sendMail = vi.fn(async (_m: unknown) => {});
+const sendMail = vi.fn<(m: unknown) => Promise<void>>(async () => {});
 
 vi.mock("next/headers", () => ({ headers: async () => new Map([["x-forwarded-for", `10.1.0.${ip}`]]) }));
 vi.mock("@/lib/supabase/admin", () => ({

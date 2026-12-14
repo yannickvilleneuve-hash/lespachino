@@ -37,7 +37,7 @@ const creds = { clientId: "cid", clientSecret: "secret-fictif", refreshToken: "1
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "request-id": "req-1" } });
 const token = () => json({ access_token: "ya29.fictif", expires_in: 3600 });
 const client = (responses: Array<Response | Error>) => {
-  const fetch = vi.fn(async (_url: string | URL | Request, _init?: RequestInit) => {
+  const fetch = vi.fn<(url: string | URL | Request, init?: RequestInit) => Promise<Response>>(async () => {
     const next = responses.shift()!;
     if (next instanceof Error) throw next;
     return next;
