@@ -203,7 +203,7 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
 
   const activate =
     intent === "activate" ||
-    (cfg.mode === "live" && cfg.allowEnable && state.pilotActivatedAt !== null && !nextState.safetyPause);
+    (cfg.mode === "live" && cfg.allowEnable && state.pilotActivatedAt !== null);
 
   const { plan, records } = buildPlan({
     desired,
