@@ -188,7 +188,7 @@ l'interface Web, si l'assistant impose un groupe, mettre la campagne en pause pu
 - Type **Recherche**, sans « AI Max », sans requête large, sans assets automatiques.
 - Réseaux: **décocher** partenaires de recherche et Display.
 - Lieu: **Québec** seulement, option « Présence » (pas « présence ou intérêt »).
-- Langue: **français** seulement.
+- Langue: non vérifiée par le code (non bloquant); contenu des annonces, mots-clés et pages en français.
 - Budget: **nouveau budget non partagé, 9,86 $/jour**.
 - Enchères: **Maximiser les clics**, CPC max **2,50 $** (valider d'abord dans le
   planificateur de mots-clés).

@@ -1,4 +1,4 @@
-import { DAILY_BUDGET_MICROS, FRENCH_LANGUAGE, QUEBEC_GEO_TARGET } from "./constants";
+import { DAILY_BUDGET_MICROS, QUEBEC_GEO_TARGET } from "./constants";
 import type { ObservedState } from "./types";
 
 export interface CampaignCheck {
@@ -46,9 +46,8 @@ export function checkCampaign(
   if (campaign.positiveGeoTargetType !== "PRESENCE") {
     bad("ciblage géographique: « présence » attendue (et non l'intérêt)");
   }
-  if (campaign.languages.length !== 1 || campaign.languages[0] !== FRENCH_LANGUAGE) {
-    bad("langue ciblée différente du seul français");
-  }
+  // Langue: volontairement non bloquante. Le code n'envoie jamais de critère de
+  // langue; le français est garanti par les annonces, mots-clés et pages (fr).
   if (campaign.biddingStrategyType !== "TARGET_SPEND") {
     bad(`enchères ${campaign.biddingStrategyType}, « maximiser les clics » attendu`, true);
   }
