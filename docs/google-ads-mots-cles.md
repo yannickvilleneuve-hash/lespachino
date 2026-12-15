@@ -39,3 +39,21 @@ reliée à Google en 3 mois.
 - « Modèle seul » (ex. « isuzu npr ») attire aussi pièces et mécanique: utile pour
   jauger l'intérêt, risqué comme mot-clé.
 - « Concessionnaire hino » vise surtout la fiche d'entreprise Google (gratuite).
+
+## Résultat du 2026-12-15 (planificateur, Québec, toutes langues, déc. 2025 – nov. 2026)
+
+« — » = moins de 10 recherches ou aucune donnée.
+
+| Groupe | Recherches/mois | Enchère haut de page (haute) |
+|---|---|---|
+| Mots-clés du module (« usagé », « à vendre » par modèle) | ~20 (hino 195 à vendre 10, isuzu npr à vendre 10, le reste —) | 5,12 $ |
+| Modèles seuls: hino 195 / isuzu npr / isuzu nrr | 210 / 170 / 210 | 6,10 / 2,29 / 5,17 $ |
+| Marque: camion hino/isuzu usagé/à vendre, concessionnaire hino | 80 | 2,05 $ |
+| Génériques: camion cube 20 pieds / 16 pieds / à vendre / commercial usagé | 140 / 70 / 30 / 30 | 2,58 / 2,29 / 1,46 / 2,33 $ |
+| Local (Chicoutimi, Saguenay) | ~10 | — |
+| Anglais | ~20 | — |
+
+Conclusion: avec les mots-clés actuels du module, ~20 recherches/mois: la campagne
+ne dépenserait presque rien. Le volume réel est sur les noms de modèle seuls
+(~590/mois, intention mélangée: pièces, fiches techniques, neuf) et sur
+« camion cube 16/20 pieds » (~210/mois, exige une page filtrée).
