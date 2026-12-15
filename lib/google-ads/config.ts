@@ -25,6 +25,8 @@ export interface AdsConfig {
   city: string;
   makes: string[];
   priceInAds: boolean;
+  /** Groupe « camions cube » vers la page filtrée. */
+  genericGroup: boolean;
   cpcCeilingMicros: number;
   monthlyCapMicros: number;
   intervalSec: number;
@@ -127,6 +129,7 @@ export function loadAdsConfig(env: Env): AdsConfig {
       .map((m) => m.trim())
       .filter(Boolean),
     priceInAds: bool(env, "GOOGLE_ADS_PRICE_IN_ADS"),
+    genericGroup: text(env, "GOOGLE_ADS_GENERIC_GROUP") === null || bool(env, "GOOGLE_ADS_GENERIC_GROUP"),
     cpcCeilingMicros: Math.round(positive(env, "GOOGLE_ADS_CPC_CEILING_CAD", 2.5) * 100) * 10_000,
     monthlyCapMicros: Math.round(positive(env, "GOOGLE_ADS_MONTHLY_CAP_CAD", 300) * 100) * 10_000,
     intervalSec: Math.max(900, positive(env, "GOOGLE_ADS_INTERVAL_SEC", 1800)),

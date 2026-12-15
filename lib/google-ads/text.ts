@@ -46,7 +46,7 @@ export function formatPrice(priceCad: number): string {
   return `${digits} $`;
 }
 
-function fit(candidates: Array<string | null>, max: number, count: number): string[] {
+export function buildFitted(candidates: Array<string | null>, max: number, count: number): string[] {
   const out: string[] = [];
   const seen = new Set<string>();
   for (const c of candidates) {
@@ -78,7 +78,7 @@ export function buildAdContent(c: Candidate, o: TextOptions): AdContent | null {
   const city = cleanField(o.city);
   const dealer = cleanField(o.dealerName);
 
-  const headlines = fit(
+  const headlines = buildFitted(
     [
       `${model} ${c.year} usagé`,
       o.priceInAds ? `${PRICE_PREFIX}${formatPrice(c.priceCad)}` : null,
@@ -95,7 +95,7 @@ export function buildAdContent(c: Candidate, o: TextOptions): AdContent | null {
     5,
   );
 
-  const descriptions = fit(
+  const descriptions = buildFitted(
     [
       `Consultez les photos et les détails de ce ${model} à ${city}.`,
       "Demandez une soumission ou appelez notre équipe pour vérifier la disponibilité.",
@@ -108,8 +108,8 @@ export function buildAdContent(c: Candidate, o: TextOptions): AdContent | null {
 
   if (headlines.length < 3 || descriptions.length < 2) return null;
 
-  const [path1] = fit([c.make], PATH_MAX, 1);
-  const [path2] = fit([c.model], PATH_MAX, 1);
+  const [path1] = buildFitted([c.make], PATH_MAX, 1);
+  const [path2] = buildFitted([c.model], PATH_MAX, 1);
 
   return {
     headlines,

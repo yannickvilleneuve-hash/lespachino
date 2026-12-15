@@ -57,3 +57,8 @@ Conclusion: avec les mots-clés actuels du module, ~20 recherches/mois: la campa
 ne dépenserait presque rien. Le volume réel est sur les noms de modèle seuls
 (~590/mois, intention mélangée: pièces, fiches techniques, neuf) et sur
 « camion cube 16/20 pieds » (~210/mois, exige une page filtrée).
+
+**Décision (2026-12-15): option 1.** Le module cible maintenant le nom de modèle
+seul (exact + expression) avec des exclusions serrées, et un groupe « camions
+cube » mène à la nouvelle page `/vehicule/camions-cube`. Volume visé: environ
+800 recherches/mois au Québec. Plafond de CPC gardé à 2,50 $.

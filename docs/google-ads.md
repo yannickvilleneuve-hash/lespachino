@@ -47,7 +47,17 @@ catalog_vehicle + catalog_sync ──► état désiré ──► écart avec Go
   NQR, NRR, FTR, FVR — les variantes HD/XD sont regroupées), avec photo, prix de
   5 000 à 500 000 $ et fiche publique servie.
 - **Un groupe par modèle**, une annonce par camion, 3 activées au maximum (les
-  autres attendent, par ancienneté). Mots-clés exacts et expressions seulement.
+  autres attendent, par ancienneté). Mots-clés exacts et expressions seulement,
+  dont le **nom de modèle seul** (« hino 195 »): c'est là qu'est le volume
+  (voir `docs/google-ads-mots-cles.md`). Les exclusions de campagne écartent
+  pièces, manuels, fiches techniques, neuf, location, emploi et jouets.
+- **Un groupe « camions cube »** pour les requêtes génériques (« camion cube 20
+  pieds »): une annonce sans marque ni prix vers la page filtrée
+  `/vehicule/camions-cube`. Il existe tant qu'un camion cube usagé (« fourgon »,
+  « cube » ou « box » dans le titre) est en ligne et que la page répond avec son
+  marqueur; il est suspendu sinon. Les paramètres de l'annonce suivent le
+  visiteur jusqu'à la fiche (jamais le `gclid`). Désactivable:
+  `GOOGLE_ADS_GENERIC_GROUP=false`.
 - Les textes viennent de gabarits. Le titre LesPAC sert à reconnaître le modèle et
   la longueur du fourgon; titre et description ne sont jamais recopiés.
 - Chaque groupe et annonce porte le paramètre d'URL personnalisé `pm` (marque de
@@ -119,6 +129,7 @@ dans une conversation, un courriel ou le dépôt.
 | `GOOGLE_ADS_DEVELOPER_TOKEN` | Facultatif, ignoré par Google |
 | `GOOGLE_ADS_REPORT_TO` | Destinataire interne (rapport et alertes), aucun CC |
 | `GOOGLE_ADS_PRICE_IN_ADS` | `false`: le prix reste sur la fiche |
+| `GOOGLE_ADS_GENERIC_GROUP` | `true`: groupe « camions cube » vers la page filtrée |
 | `GOOGLE_ADS_CPC_CEILING_CAD` | 2.50; doit égaler le plafond de la campagne |
 | `GOOGLE_ADS_MONTHLY_CAP_CAD` | 300 |
 | `GOOGLE_ADS_MAKES`, `_INTERVAL_SEC`, `_MAX_OPS_PER_RUN`, `_MAX_OPS_PER_DAY`, `_MAX_DOUBT_HOURS` | Hino,Isuzu · 1800 · 60 · 500 · 24 |
@@ -216,7 +227,12 @@ git merge feat/google-ads-search      # après revue
 pnpm build && pm2 reload pacman
 pnpm catalog:build && pm2 restart pacman-catalog-sync
 curl -s https://feeds.hinochicoutimi.com/vehicule/<id> | grep -o 'data-vehicle-status="[a-z]*"'
+curl -s https://feeds.hinochicoutimi.com/vehicule/camions-cube | grep -o 'data-vehicle-status="[a-z]*"'
 ```
+
+Si le tunnel public filtre les chemins, `/vehicule/camions-cube` doit être
+autorisé comme `/vehicule/<id>` (sinon le groupe « camions cube » n'est
+simplement pas créé).
 
 Aucune nouvelle dépendance. Le tunnel public n'a aucune route à ajouter (les
 événements passent par des Server Actions de la fiche).
@@ -317,3 +333,8 @@ vente n'est déduite d'un retrait, d'un formulaire ou d'un appel.
 - Une annonce retirée puis recréée sur LesPAC devient une nouvelle annonce Google.
 - Un rapport interrompu en plein envoi n'est pas renvoyé (au plus une fois).
 - Le journal `google_ads_operations` n'est pas purgé (volume faible).
+- Plafond de CPC à 2,50 $: l'enchère « haut de page » haute des noms de modèle
+  va jusqu'à 5–6 $ (planificateur). On accepte une part d'impressions partielle
+  plutôt que de payer plus cher; à revoir après un mois de données.
+- Le nom de modèle seul attire aussi des recherches d'information: surveiller
+  les termes de recherche du rapport hebdomadaire et ajouter des exclusions.

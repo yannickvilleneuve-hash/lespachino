@@ -19,7 +19,7 @@ const input = {
 };
 
 function deps(over: Partial<ReportDeps> = {}) {
-  const w = fixtureWorld({ GOOGLE_ADS_MODE: "live" });
+  const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "live" });
   w.gateway.reportData = input.ads;
   const send = vi.fn(async () => {});
   return {

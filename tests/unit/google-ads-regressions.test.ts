@@ -13,7 +13,7 @@ const B = "900000002";
 const NPR = "900000003";
 
 async function pilot(env: Record<string, string> = {}): Promise<FixtureWorld> {
-  const w = fixtureWorld({ ...LIVE, ...env });
+  const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", ...LIVE, ...env });
   await runGoogleAds(w.deps, "activate");
   w.gateway.state.campaign.status = "ENABLED";
   return w;
@@ -211,7 +211,7 @@ describe("les commandes respectent le mode configuré", () => {
 
 describe("bail, doutes et pannes", () => {
   it("des fiches lentes ne font pas expirer le verrou", async () => {
-    const w = fixtureWorld({ GOOGLE_ADS_MODE: "stage" });
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "stage" });
     w.catalog.records.push(...Array.from({ length: 30 }, (_, i) => fixtureRecord({ id: `9100000${String(i).padStart(2, "0")}` })));
     w.deps.checkPage = async (url) => {
       w.clock.now = new Date(w.clock.now.getTime() + 15_000);

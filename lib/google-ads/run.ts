@@ -13,8 +13,9 @@ import {
 } from "./constants";
 import { adKeyOf, buildDesiredState, evaluateAll, type VehicleVerdict } from "./desired";
 import { AdsError, GuardError, guardMutations, type AdsGateway, type MutationOp, type WritePolicy } from "./gateway";
+import { buildGenericContent, GENERIC_PAGE_ID, genericUrl, isUsedBoxTruck } from "./generic";
 import { assessHealth } from "./health";
-import type { PageChecker } from "./page-check";
+import type { PageChecker, PageResult } from "./page-check";
 import { buildPlan, sortOperations, type PauseCause } from "./plan";
 import { redact } from "./redact";
 import type { JournalEntry, RunRecord, SafetyState, Scope, Store } from "./store";
@@ -164,6 +165,13 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
     if (writes) await store.renewLease(LEASE, owner, LEASE_TTL_MS, deps.now());
   }
 
+  // Groupe « camions cube »: vérifié s'il a du stock ou s'il existe déjà.
+  const boxInStock = cfg.genericGroup && snapshot.records.some((r) => r.status === "online" && isUsedBoxTruck(r.vehicle));
+  let genericPage: PageResult | null = null;
+  if (boxInStock || managedAds.has(GENERIC_PAGE_ID)) {
+    genericPage = await deps.checkPage(genericUrl(cfg.publicOrigin), GENERIC_PAGE_ID);
+  }
+
   // Catalogue illisible: on ne sait rien, les délais déjà ouverts continuent.
   const doubts: Record<string, string> = snapshot.records.length === 0 ? { ...state.doubts } : {};
   const goneSince: Record<string, string> = snapshot.records.length === 0 ? { ...state.goneSince } : {};
@@ -182,6 +190,14 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
 
   const byId = new Map(verdicts.map((v) => [v.record.vehicle.id, v]));
   const pauseCause = (vehicleId: string, key: string): PauseCause | null => {
+    if (vehicleId === GENERIC_PAGE_ID) {
+      if (snapshot.records.length > 0 && !boxInStock) return { reason: "vehicle_withdrawn", detail: "plus aucun camion cube usagé en ligne" };
+      if (genericPage?.kind === "withdrawn" || genericPage?.kind === "invalid") {
+        return { reason: "destination_unavailable", detail: `page filtrée indisponible (${genericPage.detail})` };
+      }
+      // Panne passagère de la page ou catalogue illisible: on garde.
+      return null;
+    }
     const v = byId.get(vehicleId);
     if (!v) return { reason: "vehicle_withdrawn", detail: "annonce absente du catalogue" };
     if (v.record.status === "sold") return { reason: "vehicle_withdrawn", detail: "annonce retirée de LesPAC" };
@@ -222,6 +238,12 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
     enabledKeys,
     occupiedSlots,
     heldKeys,
+    generic: boxInStock
+      ? {
+          content: buildGenericContent({ dealerName: cfg.dealerName, city: cfg.city, publicOrigin: cfg.publicOrigin, priceInAds: false }),
+          page: genericPage,
+        }
+      : null,
     inheritedSuffix: observed.campaign.finalUrlSuffix ?? observed.account.finalUrlSuffix,
   });
 

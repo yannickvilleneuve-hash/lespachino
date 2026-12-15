@@ -24,7 +24,7 @@ const NPR = "900000003";
 
 /** Campagne préparée puis activée; la campagne parente est activée « à la main ». */
 async function pilot(env: Record<string, string> = {}): Promise<FixtureWorld> {
-  const w = fixtureWorld({ ...LIVE, ...env });
+  const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", ...LIVE, ...env });
   expect((await runGoogleAds(w.deps, "activate")).errors).toEqual([]);
   w.gateway.state.campaign.status = "ENABLED";
   w.nextCycle();
@@ -68,7 +68,7 @@ describe("1. installation sans secrets, off et simulation hors ligne", () => {
   });
 
   it("off: aucune communication Google", async () => {
-    const w = fixtureWorld({ GOOGLE_ADS_MODE: "off" });
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "off" });
     for (const intent of ["plan", "validate", "stage", "sync", "activate"] as const) {
       expect((await runGoogleAds(w.deps, intent)).status).toBe("skipped");
     }
@@ -102,7 +102,7 @@ describe("1. installation sans secrets, off et simulation hors ligne", () => {
 
 describe("2. construction et idempotence", () => {
   it("deux Hino 195 et un NPR: deux groupes, trois annonces, mots-clés uniques, aucun budget touché", async () => {
-    const w = fixtureWorld({ GOOGLE_ADS_MODE: "stage" });
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "stage" });
     const first = await runGoogleAds(w.deps, "stage");
     expect(first.errors).toEqual([]);
     const s = w.gateway.state;
@@ -117,7 +117,7 @@ describe("2. construction et idempotence", () => {
   });
 
   it("un second passage ne produit aucune mutation", async () => {
-    const w = fixtureWorld({ GOOGLE_ADS_MODE: "stage" });
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "stage" });
     await runGoogleAds(w.deps, "stage");
     const calls = w.gateway.calls.length;
     const second = await sync(w);
@@ -133,7 +133,7 @@ describe("2. construction et idempotence", () => {
   });
 
   it("la première activation exige une campagne en pause", async () => {
-    const w = fixtureWorld(LIVE);
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", ...LIVE });
     w.gateway.state.campaign.status = "ENABLED";
     const r = await runGoogleAds(w.deps, "activate");
     expect(r.plan!.operations.filter((o) => o.status === "ENABLED")).toEqual([]);
@@ -141,8 +141,8 @@ describe("2. construction et idempotence", () => {
   });
 
   it("le plan est déterministe et lisible, avec la longueur des textes", async () => {
-    const a = await runGoogleAds(fixtureWorld().deps, "plan");
-    const b = await runGoogleAds(fixtureWorld().deps, "plan");
+    const a = await runGoogleAds(fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false" }).deps, "plan");
+    const b = await runGoogleAds(fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false" }).deps, "plan");
     expect(a.plan).toEqual(b.plan);
     expect(renderResult(a)).toMatch(/titre \(\d+\/30\): Hino 195 2020 usagé/);
   });
@@ -227,7 +227,7 @@ describe("3. vie du stock", () => {
   });
 
   it("annonce refusée: signalée, ni recréée ni réactivée", async () => {
-    const w = fixtureWorld(LIVE);
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", ...LIVE });
     w.config.allowEnable = true;
     await runGoogleAds({ ...w.deps, config: { ...w.config, mode: "stage" } }, "stage");
     ad(w, NPR).approvalStatus = "DISAPPROVED";
@@ -268,7 +268,7 @@ describe("4. prix, textes et destinations", () => {
   });
 
   it("écarte les fiches incomplètes ou ambiguës, avec motif", async () => {
-    const w = fixtureWorld();
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false" });
     w.catalog.records = [
       fixtureRecord({ id: "1", photoUrls: [] }),
       fixtureRecord({ id: "2", year: null }),
@@ -433,7 +433,7 @@ describe("5. fiabilité du catalogue", () => {
 
 describe("6. compte, budget et dépenses", () => {
   it("mauvais compte: rien n'est écrit, alerte", async () => {
-    const w = fixtureWorld({ GOOGLE_ADS_MODE: "stage" });
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "stage" });
     w.gateway.state.account.customerId = "9999999999";
     expect((await runGoogleAds(w.deps, "stage")).status).toBe("blocked");
     expect(w.gateway.calls).toEqual([]);
@@ -447,7 +447,7 @@ describe("6. compte, budget et dépenses", () => {
     ["Display activé", (w: FixtureWorld) => (w.gateway.state.campaign.targetContentNetwork = true)],
     ["autre zone", (w: FixtureWorld) => (w.gateway.state.campaign.geoTargets = ["geoTargetConstants/2124"])],
   ])("%s: mise en service bloquée", async (_name, mutate) => {
-    const w = fixtureWorld({ GOOGLE_ADS_MODE: "stage" });
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "stage" });
     mutate(w);
     await runGoogleAds(w.deps, "stage");
     expect(mutations(w)).toEqual([]);
@@ -491,7 +491,7 @@ describe("6. compte, budget et dépenses", () => {
   });
 
   it("campagne non dédiée: aucune écriture sur les ressources étrangères", async () => {
-    const w = fixtureWorld({ GOOGLE_ADS_MODE: "stage" });
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "stage" });
     w.gateway.state.adGroups.push({ resourceName: "customers/1111111111/adGroups/1", name: "pacman · Hino 195", status: "ENABLED", marker: null, finalUrlSuffix: null });
     await runGoogleAds(w.deps, "stage");
     expect(mutations(w)).toEqual([]);
@@ -520,14 +520,14 @@ describe("6. compte, budget et dépenses", () => {
 
 describe("7. concurrence et reprise après incident", () => {
   it("deux processus simultanés: un seul écrit", async () => {
-    const w = fixtureWorld({ GOOGLE_ADS_MODE: "stage" });
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "stage" });
     const results = await Promise.all([runGoogleAds(w.deps, "stage"), runGoogleAds(w.deps, "stage")]);
     expect(results.filter((r) => r.status === "skipped")).toHaveLength(1);
     expect(w.gateway.state.ads).toHaveLength(3);
   });
 
   it("verrou perdu: arrêt des écritures", async () => {
-    const w = fixtureWorld({ GOOGLE_ADS_MODE: "stage" });
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "stage" });
     w.store.renewLease = async () => false;
     const r = await runGoogleAds(w.deps, "stage");
     expect(r.errors[0].kind).toBe("lease");
@@ -535,7 +535,7 @@ describe("7. concurrence et reprise après incident", () => {
   });
 
   it("succès Google puis panne locale: récupération sans doublon", async () => {
-    const w = fixtureWorld({ GOOGLE_ADS_MODE: "stage" });
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "stage" });
     const save = w.store.saveResource.bind(w.store);
     w.store.saveResource = vi.fn().mockRejectedValueOnce(new Error("base indisponible")).mockImplementation(save);
     await runGoogleAds(w.deps, "stage");
@@ -547,7 +547,7 @@ describe("7. concurrence et reprise après incident", () => {
   });
 
   it("réponse perdue après écriture: l'état distant est relu et adopté", async () => {
-    const w = fixtureWorld({ GOOGLE_ADS_MODE: "stage" });
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "stage" });
     w.gateway.failNext = { error: new AdsError("transport", "réponse perdue"), applied: true };
     const first = await runGoogleAds(w.deps, "stage");
     expect(first.errors[0].kind).toBe("transport");
@@ -558,7 +558,7 @@ describe("7. concurrence et reprise après incident", () => {
   });
 
   it("sort inconnu et rien chez Google: attente avant de recréer", async () => {
-    const w = fixtureWorld({ GOOGLE_ADS_MODE: "stage" });
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "stage" });
     w.gateway.failNext = { error: new AdsError("transport", "réponse perdue"), applied: false };
     await runGoogleAds(w.deps, "stage");
     const before = w.gateway.state.adGroups.length;
@@ -572,7 +572,7 @@ describe("7. concurrence et reprise après incident", () => {
   });
 
   it("quota épuisé: arrêt du passage et alerte", async () => {
-    const w = fixtureWorld({ GOOGLE_ADS_MODE: "stage" });
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "stage" });
     w.gateway.failNext = { error: new AdsError("quota", "RESOURCE_EXHAUSTED"), applied: false };
     const r = await runGoogleAds(w.deps, "stage");
     expect(r.errors).toHaveLength(1);
@@ -581,7 +581,7 @@ describe("7. concurrence et reprise après incident", () => {
   });
 
   it("limite de mutations par passage: le reste attend", async () => {
-    const w = fixtureWorld({ GOOGLE_ADS_MODE: "stage", GOOGLE_ADS_MAX_OPS_PER_RUN: "1" });
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "stage", GOOGLE_ADS_MAX_OPS_PER_RUN: "1" });
     const r = await runGoogleAds(w.deps, "stage");
     expect(r.plan!.operations).toHaveLength(1);
     expect(r.plan!.blocked.length).toBeGreaterThan(0);
@@ -590,7 +590,7 @@ describe("7. concurrence et reprise après incident", () => {
 
 describe("10. plan et validate ne peuvent rien modifier", () => {
   it("plan: aucune mutation, aucune persistance, aucun courriel", async () => {
-    const w = fixtureWorld();
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false" });
     w.gateway.cost = 290_000_000;
     await runGoogleAds(w.deps, "plan");
     expect(w.gateway.calls).toEqual([]);
@@ -599,7 +599,7 @@ describe("10. plan et validate ne peuvent rien modifier", () => {
   });
 
   it("validate: seulement validateOnly, aucun état changé", async () => {
-    const w = fixtureWorld({ GOOGLE_ADS_MODE: "validate" });
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "validate" });
     const before = structuredClone(w.gateway.state);
     const r = await runGoogleAds(w.deps, "validate");
     expect(w.gateway.calls.length).toBeGreaterThan(0);
@@ -610,22 +610,22 @@ describe("10. plan et validate ne peuvent rien modifier", () => {
   });
 
   it("validate reste à blanc même si le mode configuré est live", async () => {
-    const w = fixtureWorld(LIVE);
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", ...LIVE });
     await runGoogleAds(w.deps, "validate");
     expect(w.gateway.calls.every((c) => c.validateOnly)).toBe(true);
   });
 
   it("stage et activation sont refusés hors des modes permis", async () => {
     for (const mode of ["plan", "validate", "pause"]) {
-      const w = fixtureWorld({ GOOGLE_ADS_MODE: mode });
+      const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: mode });
       expect((await runGoogleAds(w.deps, "stage")).status).toBe("skipped");
     }
-    const w = fixtureWorld({ GOOGLE_ADS_MODE: "live" });
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "live" });
     expect((await runGoogleAds(w.deps, "activate")).status).toBe("skipped");
   });
 
   it("live sans ALLOW_ENABLE: rien de diffusable", async () => {
-    const w = fixtureWorld({ GOOGLE_ADS_MODE: "live" });
+    const w = fixtureWorld({ GOOGLE_ADS_GENERIC_GROUP: "false", GOOGLE_ADS_MODE: "live" });
     await runGoogleAds(w.deps, "sync");
     expect(w.gateway.state.ads.every((a) => a.status === "PAUSED")).toBe(true);
   });

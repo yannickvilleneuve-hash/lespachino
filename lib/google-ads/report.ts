@@ -142,7 +142,7 @@ export function buildReport(input: ReportInput): Report {
   if (costly?.length) actions.push("Examiner les requêtes coûteuses avant d'ajouter une exclusion.");
   if (!input.measurementEnabled) actions.push("Mesure désactivée: les demandes et clics téléphoniques ne sont pas attribués.");
   lines.push(...(actions.length ? actions.map((a) => `- ${a}`) : ["aucune"]));
-  lines.push("", `Requêtes génériques à envisager plus tard (page filtrée requise): ${GENERIC_PROPOSALS.join("; ")}.`);
+  lines.push("", `Requêtes locales à surveiller (volume quasi nul au 2026-12-15): ${GENERIC_PROPOSALS.join("; ")}.`);
   lines.push("Les coûts Google sont retardés et la dépense d'une journée peut dépasser la moyenne.");
 
   const text = [`Google Ads — semaine du ${week.start} au ${week.end}`, ...lines].join("\n");

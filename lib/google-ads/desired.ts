@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { MAX_ENABLED_RSA_PER_GROUP } from "./constants";
-import { groupKeywords, NEGATIVE_KEYWORDS } from "./keywords";
+import { GENERIC_AD_KEY, GENERIC_GROUP_KEY, GENERIC_PAGE_ID } from "./generic";
+import { GENERIC_KEYWORDS, groupKeywords, NEGATIVE_KEYWORDS } from "./keywords";
 import type { PageResult } from "./page-check";
 import { evaluateVehicle, type Evaluation } from "./selection";
 import { buildAdContent, type TextOptions } from "./text";
@@ -60,6 +61,8 @@ export interface DesiredInput {
   occupiedSlots?: Map<string, number>;
   /** Annonces retenues à la main (suspendues ou supprimées): sans place. */
   heldKeys?: Set<string>;
+  /** Groupe « camions cube »: null si aucun camion cube usagé en ligne. */
+  generic?: { content: AdContent | null; page: PageResult | null } | null;
 }
 
 export function buildDesiredState(input: DesiredInput): DesiredState {
@@ -125,6 +128,18 @@ export function buildDesiredState(input: DesiredInput): DesiredState {
         hash: contentHash(content),
       });
     });
+  }
+  const generic = input.generic;
+  if (generic) {
+    const title = "Page « camions cube »";
+    if (!generic.content) {
+      exclusions.push({ vehicleId: GENERIC_PAGE_ID, title, reason: "annonce conforme impossible à composer" });
+    } else if (generic.page?.kind !== "ok") {
+      exclusions.push({ vehicleId: GENERIC_PAGE_ID, title, reason: `page filtrée: ${generic.page?.detail ?? "non vérifiée"}` });
+    } else {
+      state.groups.push({ key: GENERIC_GROUP_KEY, name: "pacman · Camions cube", finalUrlSuffix: suffix, keywords: GENERIC_KEYWORDS });
+      state.ads.push({ key: GENERIC_AD_KEY, vehicleId: GENERIC_PAGE_ID, groupKey: GENERIC_GROUP_KEY, content: generic.content, hash: contentHash(generic.content) });
+    }
   }
   state.ads.sort((a, b) => a.key.localeCompare(b.key));
   return state;

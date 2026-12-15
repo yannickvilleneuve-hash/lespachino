@@ -1,4 +1,4 @@
-Premier passage (simulé): 24 opération(s) appliquée(s).
+Premier passage (simulé): 55 opération(s) appliquée(s).
 Résultat: ok — simulation: aucune mutation
 
 Opérations (0):
