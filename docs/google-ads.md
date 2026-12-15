@@ -323,6 +323,21 @@ conversions Google sont deux mesures distinctes. Un clic `tel:` n'est pas un app
 les « appels mesurés » exigent un suivi d'appels Google, non configuré ici. Aucune
 vente n'est déduite d'un retrait, d'un formulaire ou d'un appel.
 
+## Réglages faits à la main sur le compte (2026-12-15)
+
+Le module ne gère ni l'un ni l'autre; il ne les modifiera ni ne les supprimera.
+
+- **Nom de l'entreprise** (asset `BUSINESS_NAME`, « Centre du Camion Hino »), lié à la
+  campagne 24640284139 par `googleAds:mutate` (asset texte + `campaignAsset`).
+  Asset `customers/5064544830/assets/1463648293`. À changer dans Google Ads
+  (Assets → Nom de l'entreprise). Aucun logo n'est ajouté.
+- **Budget quotidien** passé de 9,86 $ à 4,93 $ (`campaignBudget`
+  `customers/5064544830/campaignBudgets/16179796218`, `amount_micros` = 4 930 000),
+  en même temps que `DAILY_BUDGET_MICROS` et `GOOGLE_ADS_MONTHLY_CAP_CAD=150`.
+  Changer l'un sans l'autre bloque la synchronisation (budget non conforme).
+- **Langue:** la vérification de langue de la campagne n'existe plus (le module
+  n'envoie jamais de critère de langue). La campagne cible toutes les langues.
+
 ## Limites connues
 
 - **Rien n'a été exécuté contre Google Ads** (aucun identifiant). Routes et champs
