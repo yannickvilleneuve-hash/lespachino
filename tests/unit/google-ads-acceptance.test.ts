@@ -306,8 +306,12 @@ describe("4. prix, textes et destinations", () => {
   });
 
   it("origine hostile refusée", () => {
-    expect(() => loadAdsConfig({ FEED_ORIGIN: "http://feeds.hinochicoutimi.com" })).toThrow(/HTTPS/);
-    expect(() => loadAdsConfig({ FEED_ORIGIN: "https://a:b@exemple.invalid" })).toThrow(/HTTPS/);
+    expect(() => loadAdsConfig({ GOOGLE_ADS_PUBLIC_ORIGIN: "http://feeds.hinochicoutimi.com" })).toThrow(/HTTPS/);
+    expect(() => loadAdsConfig({ GOOGLE_ADS_PUBLIC_ORIGIN: "https://a:b@exemple.invalid" })).toThrow(/HTTPS/);
+    // Un chemin (ex. /stock) passe par une redirection inter-domaine: refusé.
+    expect(() => loadAdsConfig({ GOOGLE_ADS_PUBLIC_ORIGIN: "https://camion-hino.ca/stock" })).toThrow(/sans chemin/);
+    // FEED_ORIGIN n'a plus d'effet sur les annonces.
+    expect(loadAdsConfig({ FEED_ORIGIN: "https://camion-hino.ca/stock" }).publicOrigin).toBe("https://feeds.hinochicoutimi.com");
   });
 
   const origin = "https://feeds.hinochicoutimi.com";

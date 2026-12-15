@@ -82,7 +82,7 @@ export const FIXTURE_ENV = {
   GOOGLE_ADS_CUSTOMER_ID: "1111111111",
   GOOGLE_ADS_CAMPAIGN_ID: "222222",
   GOOGLE_ADS_REPORT_TO: "rapports@exemple.invalid",
-  FEED_ORIGIN: "https://feeds.hinochicoutimi.com",
+  GOOGLE_ADS_PUBLIC_ORIGIN: "https://feeds.hinochicoutimi.com",
 };
 
 export const okPages: PageChecker = async (url) => ({ kind: "ok", finalUrl: url });

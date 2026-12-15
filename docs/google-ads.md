@@ -135,7 +135,11 @@ dans une conversation, un courriel ou le dépôt.
 | `GOOGLE_ADS_MAKES`, `_INTERVAL_SEC`, `_MAX_OPS_PER_RUN`, `_MAX_OPS_PER_DAY`, `_MAX_DOUBT_HOURS` | Hino,Isuzu · 1800 · 60 · 500 · 24 |
 | `GOOGLE_ADS_MEASUREMENT`, `_CONVERSION_ID`, `_LEAD_LABEL`, `_PHONE_LABEL`, `_RETENTION_DAYS` | Mesure (désactivée) · 180 |
 
-Réglages existants réutilisés: `FEED_ORIGIN`, `DEALER_NAME`, `DEALER_CITY`,
+`GOOGLE_ADS_PUBLIC_ORIGIN` (défaut `https://feeds.hinochicoutimi.com`): origine
+des URL finales. **Pas** `FEED_ORIGIN`: celle-ci vaut `https://camion-hino.ca/stock`,
+qui redirige (301) vers un autre domaine, ce que Google Ads refuse.
+
+Réglages existants réutilisés: `DEALER_NAME`, `DEALER_CITY`,
 `CATALOG_SYNC_INTERVAL_SEC`, Supabase et `GRAPH_*`.
 
 ## Mise en service (une seule fois, par l'administrateur)

@@ -77,16 +77,25 @@ export function parseMode(raw: string | undefined): AdsMode {
 }
 
 /** Origine publique des fiches: même réglage que les courriels de lead et les feeds. */
+/**
+ * Origine des URL finales des annonces. Volontairement distincte de
+ * FEED_ORIGIN: celle-ci peut passer par une redirection vers un autre domaine
+ * (ex. camion-hino.ca/stock → feeds.hinochicoutimi.com), ce que Google Ads
+ * refuse. Ici, l'adresse qui sert la fiche directement, sans chemin.
+ */
 export function publicOriginFrom(env: Env): string {
-  const raw = text(env, "FEED_ORIGIN") ?? "https://feeds.hinochicoutimi.com";
+  const raw = text(env, "GOOGLE_ADS_PUBLIC_ORIGIN") ?? "https://feeds.hinochicoutimi.com";
   let url: URL;
   try {
     url = new URL(raw);
   } catch {
-    throw new ConfigError("FEED_ORIGIN n'est pas une URL valide");
+    throw new ConfigError("GOOGLE_ADS_PUBLIC_ORIGIN n'est pas une URL valide");
   }
   if (url.protocol !== "https:" || url.username || url.password) {
-    throw new ConfigError("FEED_ORIGIN doit être une origine HTTPS sans identifiants");
+    throw new ConfigError("GOOGLE_ADS_PUBLIC_ORIGIN doit être une origine HTTPS sans identifiants");
+  }
+  if (url.pathname.replace(/\/+$/, "") !== "" || url.search || url.hash) {
+    throw new ConfigError("GOOGLE_ADS_PUBLIC_ORIGIN doit être une origine seule (sans chemin): l'adresse qui sert /vehicule/<id> sans redirection");
   }
   return url.origin;
 }
