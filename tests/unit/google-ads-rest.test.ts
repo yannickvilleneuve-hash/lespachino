@@ -182,7 +182,7 @@ describe("lecture de l'état", () => {
       "FROM campaign ": [
         {
           campaign: { id: "2", status: "PAUSED", networkSettings: { targetGoogleSearch: true }, targetSpend: { cpcBidCeilingMicros: "2500000" } },
-          campaignBudget: { amountMicros: "9860000", referenceCount: "1", period: "DAILY" },
+          campaignBudget: { amountMicros: "4930000", referenceCount: "1", period: "DAILY" },
         },
       ],
     };
@@ -191,7 +191,7 @@ describe("lecture de l'état", () => {
       { customerId: "1111111111", campaignId: "2" },
     );
     const state = await gateway.readObserved();
-    expect(state.campaign.budget).toMatchObject({ amountMicros: 9_860_000, referenceCount: 1, explicitlyShared: false });
+    expect(state.campaign.budget).toMatchObject({ amountMicros: 4_930_000, referenceCount: 1, explicitlyShared: false });
     expect(state.campaign).toMatchObject({ cpcCeilingMicros: 2_500_000, targetContentNetwork: false, geoTargets: ["geoTargetConstants/20123"] });
   });
 });

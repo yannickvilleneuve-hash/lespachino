@@ -467,13 +467,13 @@ describe("6. compte, budget et dépenses", () => {
 
   it("80 %: une alerte; 95 %: pause; reprise le mois suivant seulement", async () => {
     const w = await pilot();
-    w.gateway.cost = 245_000_000;
+    w.gateway.cost = 123_000_000;
     await sync(w);
     await sync(w);
     expect(w.alerts.filter((a) => a.subject.includes("80 %"))).toHaveLength(1);
     expect(w.gateway.state.campaign.status).toBe("ENABLED");
 
-    w.gateway.cost = 286_000_000;
+    w.gateway.cost = 143_000_000;
     await sync(w);
     expect(w.gateway.state.campaign.status).toBe("PAUSED");
 

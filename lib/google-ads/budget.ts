@@ -27,7 +27,7 @@ export function checkCampaign(
   const budget = campaign.budget;
   if (budget.amountMicros !== DAILY_BUDGET_MICROS) {
     bad(
-      `budget quotidien ${(budget.amountMicros / 1e6).toFixed(2)} CAD, 9.86 attendu`,
+      `budget quotidien ${(budget.amountMicros / 1e6).toFixed(2)} CAD, 4.93 attendu`,
       budget.amountMicros > DAILY_BUDGET_MICROS,
     );
   }

@@ -17,8 +17,8 @@ export const HEADLINE_MAX = 30;
 export const DESCRIPTION_MAX = 90;
 export const PATH_MAX = 15;
 
-/** Budget quotidien moyen imposé: 9,86 CAD (≈ 299,74 CAD sur 30,4 jours). */
-export const DAILY_BUDGET_MICROS = 9_860_000;
+/** Budget quotidien moyen imposé: 4,93 CAD (≈ 149,87 CAD sur 30,4 jours). */
+export const DAILY_BUDGET_MICROS = 4_930_000;
 
 export const SPEND_ALERT_RATIO = 0.8;
 export const SPEND_PAUSE_RATIO = 0.95;

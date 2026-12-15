@@ -2,7 +2,7 @@
 
 Le vendeur ne change rien à ses habitudes: il gère ses annonces dans LesPAC. Le
 module lit la copie Supabase du catalogue et tient à jour **une** campagne Google
-Search (français, Québec, 9,86 $ CA/jour). Livré **désactivé**.
+Search (français, Québec, 4,93 $ CA/jour). Livré **désactivé**.
 
 - [Version testée](#version-testée)
 - [Ce qui est fait une seule fois](#mise-en-service-une-seule-fois-par-ladministrateur)
@@ -79,7 +79,7 @@ catalog_vehicle + catalog_sync ──► état désiré ──► écart avec Go
 | Baisse ≥ 40 % (base ≥ 5) | Gel jusqu'à confirmation par un second cycle distinct |
 | Fiche en 5xx/timeout ou photo disparue | Annonce conservée, suspendue après 24 h |
 | Panne du catalogue observée > 24 h (mode live) | Pause de la campagne, reprise explicite |
-| Dépense du mois ≥ 80 % / ≥ 95 % de 300 $ | Alerte / pause de la campagne jusqu'au mois suivant |
+| Dépense du mois ≥ 80 % / ≥ 95 % de 150 $ | Alerte / pause de la campagne jusqu'au mois suivant |
 | Budget gonflé ou partagé, Display, zone ou enchères changées | Créations et activations bloquées; pause si risque de dépense |
 | Réponse Google perdue | Relecture avant toute nouvelle création (10 min) |
 
@@ -131,7 +131,7 @@ dans une conversation, un courriel ou le dépôt.
 | `GOOGLE_ADS_PRICE_IN_ADS` | `false`: le prix reste sur la fiche |
 | `GOOGLE_ADS_GENERIC_GROUP` | `true`: groupe « camions cube » vers la page filtrée |
 | `GOOGLE_ADS_CPC_CEILING_CAD` | 2.50; doit égaler le plafond de la campagne |
-| `GOOGLE_ADS_MONTHLY_CAP_CAD` | 300 |
+| `GOOGLE_ADS_MONTHLY_CAP_CAD` | 150 |
 | `GOOGLE_ADS_MAKES`, `_INTERVAL_SEC`, `_MAX_OPS_PER_RUN`, `_MAX_OPS_PER_DAY`, `_MAX_DOUBT_HOURS` | Hino,Isuzu · 1800 · 60 · 500 · 24 |
 | `GOOGLE_ADS_MEASUREMENT`, `_CONVERSION_ID`, `_LEAD_LABEL`, `_PHONE_LABEL`, `_RETENTION_DAYS` | Mesure (désactivée) · 180 |
 
@@ -189,7 +189,7 @@ l'interface Web, si l'assistant impose un groupe, mettre la campagne en pause pu
 - Réseaux: **décocher** partenaires de recherche et Display.
 - Lieu: **Québec** seulement, option « Présence » (pas « présence ou intérêt »).
 - Langue: non vérifiée par le code (non bloquant); contenu des annonces, mots-clés et pages en français.
-- Budget: **nouveau budget non partagé, 9,86 $/jour**.
+- Budget: **nouveau budget non partagé, 4,93 $/jour**.
 - Enchères: **Maximiser les clics**, CPC max **2,50 $** (valider d'abord dans le
   planificateur de mots-clés).
 - Publicité politique UE: « Non ».

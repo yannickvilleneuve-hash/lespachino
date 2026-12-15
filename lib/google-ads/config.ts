@@ -140,7 +140,7 @@ export function loadAdsConfig(env: Env): AdsConfig {
     priceInAds: bool(env, "GOOGLE_ADS_PRICE_IN_ADS"),
     genericGroup: text(env, "GOOGLE_ADS_GENERIC_GROUP") === null || bool(env, "GOOGLE_ADS_GENERIC_GROUP"),
     cpcCeilingMicros: Math.round(positive(env, "GOOGLE_ADS_CPC_CEILING_CAD", 2.5) * 100) * 10_000,
-    monthlyCapMicros: Math.round(positive(env, "GOOGLE_ADS_MONTHLY_CAP_CAD", 300) * 100) * 10_000,
+    monthlyCapMicros: Math.round(positive(env, "GOOGLE_ADS_MONTHLY_CAP_CAD", 150) * 100) * 10_000,
     intervalSec: Math.max(900, positive(env, "GOOGLE_ADS_INTERVAL_SEC", 1800)),
     maxOpsPerRun: positive(env, "GOOGLE_ADS_MAX_OPS_PER_RUN", 60),
     maxOpsPerDay: positive(env, "GOOGLE_ADS_MAX_OPS_PER_DAY", 500),

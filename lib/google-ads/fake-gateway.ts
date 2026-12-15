@@ -31,7 +31,7 @@ export function emptyObserved(opts: { customerId: string; campaignId: string; cp
       euPoliticalAdvertising: "DOES_NOT_CONTAIN_EU_POLITICAL_ADVERTISING",
       budget: {
         resourceName: `customers/${opts.customerId}/campaignBudgets/1`,
-        amountMicros: 9_860_000,
+        amountMicros: 4_930_000,
         explicitlyShared: false,
         referenceCount: 1,
         period: "DAILY",
