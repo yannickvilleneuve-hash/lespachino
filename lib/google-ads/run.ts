@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { staleThresholdSec } from "@/lib/catalog/read";
-import { checkCampaign, localDate, MANUAL_CHECKS } from "./budget";
+import { capWarning, checkCampaign, localDate, MANUAL_CHECKS } from "./budget";
 import { readSnapshot, type CatalogReader } from "./catalog-source";
 import { requireTarget, type AdsConfig } from "./config";
 import {
@@ -128,6 +128,11 @@ async function execute(deps: Deps, intent: Intent, scope: Scope, owner: string, 
   }
   if (check.violations.length > 0) {
     alerts.push([`config:${scope.campaignId}:${check.violations.join("|")}`, "Campagne Google Ads non conforme", check.violations.join("\n")]);
+  }
+
+  const softWarnings = [...check.warnings, capWarning(cfg.monthlyCapMicros)].filter((w): w is string => w !== null);
+  if (softWarnings.length > 0) {
+    alerts.push([`warn:${scope.campaignId}:${softWarnings.join("|")}`, "Google Ads: réglage à revoir", softWarnings.join("\n")]);
   }
 
   let pauseReason: "outage" | "spend" | "budget" | null = null;

@@ -24,7 +24,7 @@ officiels. Extrait utilisé par les tests:
 | Routes | `POST /v26/customers/{id}/googleAds:search` et `:mutate` | découverte v26 |
 | RSA | 3–15 titres ≤ 30 car., 2–4 descriptions ≤ 90, chemins ≤ 15 | [system-limits](https://developers.google.com/google-ads/api/docs/best-practices/system-limits) |
 | Capacité | 3 annonces RSA activées par groupe | [limites du compte](https://support.google.com/google-ads/answer/6372658) |
-| Québec / français | `geoTargetConstants/20123` / `languageConstants/1002` | [geotargets](https://developers.google.com/google-ads/api/data/geotargets), [codes](https://developers.google.com/google-ads/api/data/codes-formats) |
+| Québec (ciblage); français (annonces, non imposé) | `geoTargetConstants/20123` / `languageConstants/1002` (alerte si une autre langue est ciblée) | [geotargets](https://developers.google.com/google-ads/api/data/geotargets), [codes](https://developers.google.com/google-ads/api/data/codes-formats) |
 | Budget | jour: jusqu'à 2 × la moyenne; mois: 30,4 × la moyenne | [limites de dépense](https://support.google.com/google-ads/answer/10486637?hl=fr) |
 
 **Écart par rapport à la mission:** `GOOGLE_ADS_DEVELOPER_TOKEN` reste accepté mais
