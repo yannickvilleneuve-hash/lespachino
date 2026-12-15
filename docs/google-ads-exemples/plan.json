@@ -1,0 +1,922 @@
+{
+  "status": "ok",
+  "message": "simulation: aucune mutation",
+  "plan": {
+    "operations": [
+      {
+        "vehicleId": null,
+        "groupKey": "grp-generique-cube",
+        "action": "create",
+        "type": "ad_group",
+        "key": "grp-generique-cube",
+        "group": {
+          "key": "grp-generique-cube",
+          "name": "pacman · Camions cube",
+          "finalUrlSuffix": "utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&gads_ag={adgroupid}&gads_ad={creative}",
+          "keywords": [
+            {
+              "text": "camion cube",
+              "matchType": "PHRASE"
+            },
+            {
+              "text": "camion fourgon",
+              "matchType": "PHRASE"
+            },
+            {
+              "text": "camion commercial usagé",
+              "matchType": "PHRASE"
+            },
+            {
+              "text": "camion cube",
+              "matchType": "EXACT"
+            },
+            {
+              "text": "camion cube usagé",
+              "matchType": "EXACT"
+            },
+            {
+              "text": "camion cube à vendre",
+              "matchType": "EXACT"
+            },
+            {
+              "text": "camion cube 16 pieds",
+              "matchType": "EXACT"
+            },
+            {
+              "text": "camion cube 20 pieds",
+              "matchType": "EXACT"
+            }
+          ]
+        },
+        "status": "PAUSED",
+        "reason": "nouvelle famille en stock",
+        "id": "create:ad_group:grp-generique-cube"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-hino-195",
+        "action": "create",
+        "type": "ad_group",
+        "key": "grp-hino-195",
+        "group": {
+          "key": "grp-hino-195",
+          "name": "pacman · Hino 195",
+          "finalUrlSuffix": "utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&gads_ag={adgroupid}&gads_ad={creative}",
+          "keywords": [
+            {
+              "text": "hino 195",
+              "matchType": "EXACT"
+            },
+            {
+              "text": "hino 195",
+              "matchType": "PHRASE"
+            },
+            {
+              "text": "hino 195 à vendre",
+              "matchType": "EXACT"
+            },
+            {
+              "text": "hino 195 à vendre",
+              "matchType": "PHRASE"
+            },
+            {
+              "text": "hino 195 usagé",
+              "matchType": "EXACT"
+            },
+            {
+              "text": "hino 195 usagé",
+              "matchType": "PHRASE"
+            }
+          ]
+        },
+        "status": "PAUSED",
+        "reason": "nouvelle famille en stock",
+        "id": "create:ad_group:grp-hino-195"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-isuzu-npr",
+        "action": "create",
+        "type": "ad_group",
+        "key": "grp-isuzu-npr",
+        "group": {
+          "key": "grp-isuzu-npr",
+          "name": "pacman · Isuzu NPR",
+          "finalUrlSuffix": "utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&gads_ag={adgroupid}&gads_ad={creative}",
+          "keywords": [
+            {
+              "text": "isuzu npr",
+              "matchType": "EXACT"
+            },
+            {
+              "text": "isuzu npr",
+              "matchType": "PHRASE"
+            },
+            {
+              "text": "isuzu npr à vendre",
+              "matchType": "EXACT"
+            },
+            {
+              "text": "isuzu npr à vendre",
+              "matchType": "PHRASE"
+            },
+            {
+              "text": "isuzu npr usagé",
+              "matchType": "EXACT"
+            },
+            {
+              "text": "isuzu npr usagé",
+              "matchType": "PHRASE"
+            }
+          ]
+        },
+        "status": "PAUSED",
+        "reason": "nouvelle famille en stock",
+        "id": "create:ad_group:grp-isuzu-npr"
+      },
+      {
+        "vehicleId": "camions-cube",
+        "groupKey": "grp-generique-cube",
+        "action": "create",
+        "type": "ad",
+        "key": "ad-generique-cube",
+        "content": {
+          "headlines": [
+            "Camions cube usagés",
+            "Camion cube à vendre",
+            "Centre du camion Hino",
+            "Camion à Chicoutimi",
+            "Voir les camions disponibles"
+          ],
+          "descriptions": [
+            "Camions cube et fourgons usagés en inventaire à Chicoutimi. Photos et prix en ligne.",
+            "Demandez une soumission ou appelez notre équipe pour vérifier la disponibilité.",
+            "Camions commerciaux usagés présentés par Centre du camion Hino, à Chicoutimi."
+          ],
+          "path1": "camions",
+          "path2": "cube",
+          "finalUrl": "https://feeds.hinochicoutimi.com/vehicule/camions-cube"
+        },
+        "contentHash": "20512ee6bea29a188ff92fd4850dff25",
+        "status": "PAUSED",
+        "reason": "camion admissible sans annonce",
+        "id": "create:ad:ad-generique-cube"
+      },
+      {
+        "vehicleId": "900000001",
+        "groupKey": "grp-hino-195",
+        "action": "create",
+        "type": "ad",
+        "key": "ad-hino-195-900000001",
+        "content": {
+          "headlines": [
+            "Hino 195 2020 usagé",
+            "Fourgon de 20 pieds",
+            "Centre du camion Hino",
+            "Camion à Chicoutimi",
+            "Voir les photos et le prix"
+          ],
+          "descriptions": [
+            "Consultez les photos et les détails de ce Hino 195 à Chicoutimi.",
+            "Demandez une soumission ou appelez notre équipe pour vérifier la disponibilité.",
+            "Hino 195 2020 usagé présenté par Centre du camion Hino, à Chicoutimi."
+          ],
+          "path1": "Hino",
+          "path2": "195",
+          "finalUrl": "https://feeds.hinochicoutimi.com/vehicule/900000001"
+        },
+        "contentHash": "57e0829d2dbca456b87a31d295f36a02",
+        "status": "PAUSED",
+        "reason": "camion admissible sans annonce",
+        "id": "create:ad:ad-hino-195-900000001"
+      },
+      {
+        "vehicleId": "900000002",
+        "groupKey": "grp-hino-195",
+        "action": "create",
+        "type": "ad",
+        "key": "ad-hino-195-900000002",
+        "content": {
+          "headlines": [
+            "Hino 195 2019 usagé",
+            "Fourgon de 18 pieds",
+            "Centre du camion Hino",
+            "Camion à Chicoutimi",
+            "Voir les photos et le prix"
+          ],
+          "descriptions": [
+            "Consultez les photos et les détails de ce Hino 195 à Chicoutimi.",
+            "Demandez une soumission ou appelez notre équipe pour vérifier la disponibilité.",
+            "Hino 195 2019 usagé présenté par Centre du camion Hino, à Chicoutimi."
+          ],
+          "path1": "Hino",
+          "path2": "195",
+          "finalUrl": "https://feeds.hinochicoutimi.com/vehicule/900000002"
+        },
+        "contentHash": "de238d77a35379fad47a7c2f0ec94205",
+        "status": "PAUSED",
+        "reason": "camion admissible sans annonce",
+        "id": "create:ad:ad-hino-195-900000002"
+      },
+      {
+        "vehicleId": "900000003",
+        "groupKey": "grp-isuzu-npr",
+        "action": "create",
+        "type": "ad",
+        "key": "ad-isuzu-npr-900000003",
+        "content": {
+          "headlines": [
+            "Isuzu NPR 2021 usagé",
+            "Centre du camion Hino",
+            "Camion à Chicoutimi",
+            "Voir les photos et le prix",
+            "Isuzu NPR usagé à Chicoutimi"
+          ],
+          "descriptions": [
+            "Consultez les photos et les détails de ce Isuzu NPR à Chicoutimi.",
+            "Demandez une soumission ou appelez notre équipe pour vérifier la disponibilité.",
+            "Isuzu NPR 2021 usagé présenté par Centre du camion Hino, à Chicoutimi."
+          ],
+          "path1": "Isuzu",
+          "path2": "NPR",
+          "finalUrl": "https://feeds.hinochicoutimi.com/vehicule/900000003"
+        },
+        "contentHash": "08853e7adcfb6ead299fe783dfa46ee0",
+        "status": "PAUSED",
+        "reason": "camion admissible sans annonce",
+        "id": "create:ad:ad-isuzu-npr-900000003"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-generique-cube",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-generique-cube|EXACT|camion cube",
+        "keyword": {
+          "text": "camion cube",
+          "matchType": "EXACT"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-generique-cube|EXACT|camion cube"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-generique-cube",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-generique-cube|EXACT|camion cube 16 pieds",
+        "keyword": {
+          "text": "camion cube 16 pieds",
+          "matchType": "EXACT"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-generique-cube|EXACT|camion cube 16 pieds"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-generique-cube",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-generique-cube|EXACT|camion cube 20 pieds",
+        "keyword": {
+          "text": "camion cube 20 pieds",
+          "matchType": "EXACT"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-generique-cube|EXACT|camion cube 20 pieds"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-generique-cube",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-generique-cube|EXACT|camion cube à vendre",
+        "keyword": {
+          "text": "camion cube à vendre",
+          "matchType": "EXACT"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-generique-cube|EXACT|camion cube à vendre"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-generique-cube",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-generique-cube|EXACT|camion cube usagé",
+        "keyword": {
+          "text": "camion cube usagé",
+          "matchType": "EXACT"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-generique-cube|EXACT|camion cube usagé"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-generique-cube",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-generique-cube|PHRASE|camion commercial usagé",
+        "keyword": {
+          "text": "camion commercial usagé",
+          "matchType": "PHRASE"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-generique-cube|PHRASE|camion commercial usagé"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-generique-cube",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-generique-cube|PHRASE|camion cube",
+        "keyword": {
+          "text": "camion cube",
+          "matchType": "PHRASE"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-generique-cube|PHRASE|camion cube"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-generique-cube",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-generique-cube|PHRASE|camion fourgon",
+        "keyword": {
+          "text": "camion fourgon",
+          "matchType": "PHRASE"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-generique-cube|PHRASE|camion fourgon"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-hino-195",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-hino-195|EXACT|hino 195",
+        "keyword": {
+          "text": "hino 195",
+          "matchType": "EXACT"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-hino-195|EXACT|hino 195"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-hino-195",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-hino-195|EXACT|hino 195 à vendre",
+        "keyword": {
+          "text": "hino 195 à vendre",
+          "matchType": "EXACT"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-hino-195|EXACT|hino 195 à vendre"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-hino-195",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-hino-195|EXACT|hino 195 usagé",
+        "keyword": {
+          "text": "hino 195 usagé",
+          "matchType": "EXACT"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-hino-195|EXACT|hino 195 usagé"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-hino-195",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-hino-195|PHRASE|hino 195",
+        "keyword": {
+          "text": "hino 195",
+          "matchType": "PHRASE"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-hino-195|PHRASE|hino 195"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-hino-195",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-hino-195|PHRASE|hino 195 à vendre",
+        "keyword": {
+          "text": "hino 195 à vendre",
+          "matchType": "PHRASE"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-hino-195|PHRASE|hino 195 à vendre"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-hino-195",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-hino-195|PHRASE|hino 195 usagé",
+        "keyword": {
+          "text": "hino 195 usagé",
+          "matchType": "PHRASE"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-hino-195|PHRASE|hino 195 usagé"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-isuzu-npr",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-isuzu-npr|EXACT|isuzu npr",
+        "keyword": {
+          "text": "isuzu npr",
+          "matchType": "EXACT"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-isuzu-npr|EXACT|isuzu npr"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-isuzu-npr",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-isuzu-npr|EXACT|isuzu npr à vendre",
+        "keyword": {
+          "text": "isuzu npr à vendre",
+          "matchType": "EXACT"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-isuzu-npr|EXACT|isuzu npr à vendre"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-isuzu-npr",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-isuzu-npr|EXACT|isuzu npr usagé",
+        "keyword": {
+          "text": "isuzu npr usagé",
+          "matchType": "EXACT"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-isuzu-npr|EXACT|isuzu npr usagé"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-isuzu-npr",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-isuzu-npr|PHRASE|isuzu npr",
+        "keyword": {
+          "text": "isuzu npr",
+          "matchType": "PHRASE"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-isuzu-npr|PHRASE|isuzu npr"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-isuzu-npr",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-isuzu-npr|PHRASE|isuzu npr à vendre",
+        "keyword": {
+          "text": "isuzu npr à vendre",
+          "matchType": "PHRASE"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-isuzu-npr|PHRASE|isuzu npr à vendre"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": "grp-isuzu-npr",
+        "action": "create",
+        "type": "keyword",
+        "key": "grp-isuzu-npr|PHRASE|isuzu npr usagé",
+        "keyword": {
+          "text": "isuzu npr usagé",
+          "matchType": "PHRASE"
+        },
+        "status": "PAUSED",
+        "reason": "mot-clé du nouveau groupe",
+        "id": "create:keyword:grp-isuzu-npr|PHRASE|isuzu npr usagé"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|camion à louer",
+        "keyword": {
+          "text": "camion à louer",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|camion à louer"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|code erreur",
+        "keyword": {
+          "text": "code erreur",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|code erreur"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|emploi",
+        "keyword": {
+          "text": "emploi",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|emploi"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|fiche technique",
+        "keyword": {
+          "text": "fiche technique",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|fiche technique"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|filtre",
+        "keyword": {
+          "text": "filtre",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|filtre"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|fusible",
+        "keyword": {
+          "text": "fusible",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|fusible"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|jouet",
+        "keyword": {
+          "text": "jouet",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|jouet"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|lego",
+        "keyword": {
+          "text": "lego",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|lego"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|location camion",
+        "keyword": {
+          "text": "location camion",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|location camion"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|location de camion",
+        "keyword": {
+          "text": "location de camion",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|location de camion"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|louer",
+        "keyword": {
+          "text": "louer",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|louer"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|manual",
+        "keyword": {
+          "text": "manual",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|manual"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|manuel",
+        "keyword": {
+          "text": "manuel",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|manuel"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|miniature",
+        "keyword": {
+          "text": "miniature",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|miniature"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|neuf",
+        "keyword": {
+          "text": "neuf",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|neuf"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|new",
+        "keyword": {
+          "text": "new",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|new"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|parts",
+        "keyword": {
+          "text": "parts",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|parts"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|piece",
+        "keyword": {
+          "text": "piece",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|piece"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|pièce",
+        "keyword": {
+          "text": "pièce",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|pièce"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|pieces",
+        "keyword": {
+          "text": "pieces",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|pieces"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|pièces",
+        "keyword": {
+          "text": "pièces",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|pièces"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|rappel",
+        "keyword": {
+          "text": "rappel",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|rappel"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|recall",
+        "keyword": {
+          "text": "recall",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|recall"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|spécifications",
+        "keyword": {
+          "text": "spécifications",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|spécifications"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|specs",
+        "keyword": {
+          "text": "specs",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|specs"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|u-haul",
+        "keyword": {
+          "text": "u-haul",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|u-haul"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|uhaul",
+        "keyword": {
+          "text": "uhaul",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|uhaul"
+      },
+      {
+        "vehicleId": null,
+        "groupKey": null,
+        "action": "create",
+        "type": "negative",
+        "key": "PHRASE|voyant",
+        "keyword": {
+          "text": "voyant",
+          "matchType": "PHRASE"
+        },
+        "reason": "exclusion de campagne",
+        "id": "create:negative:PHRASE|voyant"
+      }
+    ],
+    "blocked": [],
+    "conflicts": [],
+    "exclusions": [
+      {
+        "vehicleId": "900000004",
+        "title": "Ford Transit 2022",
+        "reason": "marque hors pilote (Ford)"
+      },
+      {
+        "vehicleId": "900000005",
+        "title": "Hino L6 2027 neuf",
+        "reason": "véhicule neuf"
+      },
+      {
+        "vehicleId": "900000006",
+        "title": "Fourgon de 20 pieds seul",
+        "reason": "pas un véhicule (catégorie pièces, boîte ou remorque)"
+      },
+      {
+        "vehicleId": "900000007",
+        "title": "Isuzu NRR 2018",
+        "reason": "prix à discuter"
+      }
+    ],
+    "queued": [],
+    "notes": []
+  },
+  "errors": []
+}

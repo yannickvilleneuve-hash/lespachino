@@ -1,0 +1,17 @@
+Premier passage (simulé): 55 opération(s) appliquée(s).
+Résultat: ok — simulation: aucune mutation
+
+Opérations (0):
+- aucun changement
+
+Fiches exclues (4):
+- 900000004 « Ford Transit 2022 »: marque hors pilote (Ford)
+- 900000005 « Hino L6 2027 neuf »: véhicule neuf
+- 900000006 « Fourgon de 20 pieds seul »: pas un véhicule (catégorie pièces, boîte ou remorque)
+- 900000007 « Isuzu NRR 2018 »: prix à discuter
+
+À vérifier à la main dans Google Ads:
+- Aucun ajustement automatique du budget ni application automatique des recommandations.
+- Extensions « assets créés automatiquement » désactivées.
+- Marquage automatique (auto-tagging) activé au niveau du compte.
+- Moyen de paiement et limite de dépenses du compte vérifiés.

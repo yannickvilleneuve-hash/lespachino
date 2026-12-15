@@ -11,6 +11,8 @@ import type { CatalogVehicle } from "@/lib/catalog/types";
 import { LeadForm } from "./LeadForm";
 import { PhotoGallery } from "./PhotoGallery";
 import { CloseToInventory } from "./CloseToInventory";
+import { AdMeasurement } from "./AdMeasurement";
+import { measurementConfig } from "@/lib/google-ads/measurement";
 
 export const revalidate = 900;
 
@@ -86,9 +88,14 @@ export default async function VehiclePage({ params }: PageProps) {
   const dealer = getDealerConfig();
   const title = displayTitle(vehicle);
   const tel = telHref(dealer.contact.phone);
+  const measurement = measurementConfig();
 
   return (
     <main
+      // Marqueurs lus par le contrôle de destination Google Ads: une fiche
+      // retirée répond 200, seul le statut la distingue.
+      data-vehicle-id={vehicle.id}
+      data-vehicle-status={row.status}
       className={`${oswald.className} relative flex min-h-screen flex-col bg-[#0e0e0f] text-white lg:h-screen lg:overflow-hidden`}
     >
       {/* Brand bar — echoes camion-hino.ca: black, red block, phone at right. */}
@@ -198,6 +205,7 @@ export default async function VehiclePage({ params }: PageProps) {
           )}
         </section>
       </div>
+      {measurement && <AdMeasurement config={measurement} vehicleId={vehicle.id} />}
     </main>
   );
 }

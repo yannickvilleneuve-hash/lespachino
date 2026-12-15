@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { submitLead, type LeadState } from "@/lib/leads/actions";
+import { fireLeadConversion, useAdConsent } from "./adConsent";
 
 const initial: LeadState = { ok: false, message: "" };
 
@@ -10,6 +11,11 @@ const inputClass =
 
 export function LeadForm({ unit, title }: { unit: string; title: string }) {
   const [state, action, pending] = useActionState(submitLead, initial);
+  const ad = useAdConsent();
+
+  useEffect(() => {
+    if (state.ok && state.conversionId) fireLeadConversion(state.conversionId);
+  }, [state]);
 
   if (state.ok) {
     return (
@@ -22,6 +28,14 @@ export function LeadForm({ unit, title }: { unit: string; title: string }) {
   return (
     <form action={action} className="grid gap-3">
       <input type="hidden" name="unit" value={unit} />
+      {ad?.consent === "granted" && (
+        <>
+          <input type="hidden" name="ad_consent" value="granted" />
+          <input type="hidden" name="ad_campaign" value={ad.campaignId ?? ""} />
+          <input type="hidden" name="ad_group" value={ad.adGroupId ?? ""} />
+          <input type="hidden" name="ad_creative" value={ad.adId ?? ""} />
+        </>
+      )}
       <div className="grid gap-3 sm:grid-cols-2">
         <input name="name" required placeholder="Votre nom *" className={inputClass} />
         <input name="phone" type="tel" placeholder="Téléphone" className={inputClass} />

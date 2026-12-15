@@ -15,7 +15,15 @@
     "bot:cycle": "pnpm bot:build && node worker/dist/worker/run-once.js",
     "bot:login": "node scripts/bot-login.mjs",
     "catalog:build": "tsc -p tsconfig.worker.json && tsc-alias -p tsconfig.worker.json",
-    "catalog:sync": "pnpm catalog:build && node --env-file=.env.local worker/dist/worker/catalog-sync.js --once"
+    "catalog:sync": "pnpm catalog:build && node --env-file=.env.local worker/dist/worker/catalog-sync.js --once",
+    "ads:plan": "pnpm catalog:build && node --env-file-if-exists=.env.local worker/dist/worker/google-ads.js plan",
+    "ads:validate": "pnpm catalog:build && node --env-file-if-exists=.env.local worker/dist/worker/google-ads.js validate",
+    "ads:stage": "pnpm catalog:build && node --env-file-if-exists=.env.local worker/dist/worker/google-ads.js stage",
+    "ads:sync": "pnpm catalog:build && node --env-file-if-exists=.env.local worker/dist/worker/google-ads.js sync",
+    "ads:activate": "pnpm catalog:build && node --env-file-if-exists=.env.local worker/dist/worker/google-ads.js activate",
+    "ads:resume": "pnpm catalog:build && node --env-file-if-exists=.env.local worker/dist/worker/google-ads.js resume",
+    "ads:pause": "pnpm catalog:build && node --env-file-if-exists=.env.local worker/dist/worker/google-ads.js pause",
+    "ads:report": "pnpm catalog:build && node --env-file-if-exists=.env.local worker/dist/worker/google-ads.js report"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

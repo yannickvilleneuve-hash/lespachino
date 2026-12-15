@@ -1,10 +1,11 @@
 "use server";
 
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendGraphEmail } from "@/lib/graph/mail";
+import { measurementConfig, readAttribution, recordLeadAttribution } from "@/lib/google-ads/measurement";
 
 /**
  * Public lead capture from a vehicle page. A visitor asks about a specific
@@ -44,6 +45,11 @@ const LeadSchema = z.object({
 export interface LeadState {
   ok: boolean;
   message: string;
+  /**
+   * Identifiant opaque de la conversion publicitaire. Présent seulement après une
+   * insertion confirmée, avec la mesure activée et le consentement donné.
+   */
+  conversionId?: string;
 }
 
 export async function submitLead(
@@ -76,8 +82,13 @@ export async function submitLead(
     return { ok: false, message: "Trop de demandes. Réessayez plus tard." };
   }
 
+  // Mesure désactivée ou consentement absent: la demande est traitée pareil.
+  const attribution = measurementConfig() ? readAttribution(field) : null;
+  const leadId = attribution ? randomUUID() : null;
+
   const supabase = createAdminClient();
   const { error } = await supabase.from("lead").insert({
+    ...(leadId ? { id: leadId } : {}),
     unit,
     name,
     phone: phone || null,
@@ -90,6 +101,9 @@ export async function submitLead(
     console.error("[lead] insert failed:", error.message);
     return { ok: false, message: "Erreur à l'envoi. Réessayez ou appelez-nous." };
   }
+
+  const conversionId =
+    attribution && leadId ? await recordLeadAttribution(supabase, leadId, unit, attribution) : null;
 
   // CC every dealer user so a lead reaches a real person even when the LEAD_TO
   // mailbox is unmonitored (e.g. on vacation with an auto-reply). Sent from
@@ -128,5 +142,9 @@ export async function submitLead(
     console.error("[lead] email failed:", (e as Error).message);
   }
 
-  return { ok: true, message: "Merci! Votre message a été envoyé, nous vous répondrons rapidement." };
+  return {
+    ok: true,
+    message: "Merci! Votre message a été envoyé, nous vous répondrons rapidement.",
+    ...(conversionId ? { conversionId } : {}),
+  };
 }

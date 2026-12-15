@@ -217,6 +217,279 @@ export type Database = {
         }
         Relationships: []
       }
+      google_ads_alerts: {
+        Row: {
+          created_at: string
+          dedupe_key: string
+        }
+        Insert: {
+          created_at?: string
+          dedupe_key: string
+        }
+        Update: {
+          created_at?: string
+          dedupe_key?: string
+        }
+        Relationships: []
+      }
+      google_ads_lead_attribution: {
+        Row: {
+          ad_group_id: string | null
+          ad_id: string | null
+          campaign_id: string | null
+          conversion_uid: string
+          created_at: string
+          lead_id: string
+          vehicle_id: string
+        }
+        Insert: {
+          ad_group_id?: string | null
+          ad_id?: string | null
+          campaign_id?: string | null
+          conversion_uid: string
+          created_at?: string
+          lead_id: string
+          vehicle_id: string
+        }
+        Update: {
+          ad_group_id?: string | null
+          ad_id?: string | null
+          campaign_id?: string | null
+          conversion_uid?: string
+          created_at?: string
+          lead_id?: string
+          vehicle_id?: string
+        }
+        Relationships: []
+      }
+      google_ads_leases: {
+        Row: {
+          expires_at: string
+          name: string
+          owner: string
+        }
+        Insert: {
+          expires_at: string
+          name: string
+          owner: string
+        }
+        Update: {
+          expires_at?: string
+          name?: string
+          owner?: string
+        }
+        Relationships: []
+      }
+      google_ads_operations: {
+        Row: {
+          account_id: string
+          at: string
+          business_key: string
+          campaign_id: string
+          content_hash: string | null
+          error: string | null
+          id: string
+          operation_id: string
+          request_id: string | null
+          resource_type: string
+          run_id: string
+          status: string
+        }
+        Insert: {
+          account_id: string
+          at: string
+          business_key: string
+          campaign_id: string
+          content_hash?: string | null
+          error?: string | null
+          id: string
+          operation_id: string
+          request_id?: string | null
+          resource_type: string
+          run_id: string
+          status: string
+        }
+        Update: {
+          account_id?: string
+          at?: string
+          business_key?: string
+          campaign_id?: string
+          content_hash?: string | null
+          error?: string | null
+          id?: string
+          operation_id?: string
+          request_id?: string | null
+          resource_type?: string
+          run_id?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      google_ads_phone_clicks: {
+        Row: {
+          ad_group_id: string | null
+          ad_id: string | null
+          campaign_id: string | null
+          clicked_at: string
+          id: string
+          vehicle_id: string
+        }
+        Insert: {
+          ad_group_id?: string | null
+          ad_id?: string | null
+          campaign_id?: string | null
+          clicked_at?: string
+          id?: string
+          vehicle_id: string
+        }
+        Update: {
+          ad_group_id?: string | null
+          ad_id?: string | null
+          campaign_id?: string | null
+          clicked_at?: string
+          id?: string
+          vehicle_id?: string
+        }
+        Relationships: []
+      }
+      google_ads_reports: {
+        Row: {
+          account_id: string
+          campaign_id: string
+          claimed_at: string
+          sent_at: string | null
+          week_start: string
+        }
+        Insert: {
+          account_id: string
+          campaign_id: string
+          claimed_at?: string
+          sent_at?: string | null
+          week_start: string
+        }
+        Update: {
+          account_id?: string
+          campaign_id?: string
+          claimed_at?: string
+          sent_at?: string | null
+          week_start?: string
+        }
+        Relationships: []
+      }
+      google_ads_resources: {
+        Row: {
+          account_id: string
+          applied_status: string
+          business_key: string
+          campaign_id: string
+          content_hash: string | null
+          created_at: string
+          last_operation_at: string
+          manual_hold: boolean
+          observed_status: string
+          pause_reason: string | null
+          resource_name: string
+          resource_type: string
+          updated_at: string
+          vehicle_id: string | null
+        }
+        Insert: {
+          account_id: string
+          applied_status: string
+          business_key: string
+          campaign_id: string
+          content_hash?: string | null
+          created_at?: string
+          last_operation_at: string
+          manual_hold?: boolean
+          observed_status: string
+          pause_reason?: string | null
+          resource_name: string
+          resource_type: string
+          updated_at?: string
+          vehicle_id?: string | null
+        }
+        Update: {
+          account_id?: string
+          applied_status?: string
+          business_key?: string
+          campaign_id?: string
+          content_hash?: string | null
+          created_at?: string
+          last_operation_at?: string
+          manual_hold?: boolean
+          observed_status?: string
+          pause_reason?: string | null
+          resource_name?: string
+          resource_type?: string
+          updated_at?: string
+          vehicle_id?: string | null
+        }
+        Relationships: []
+      }
+      google_ads_runs: {
+        Row: {
+          account_id: string
+          campaign_id: string
+          counts: Json
+          error: string | null
+          finished_at: string | null
+          id: string
+          mode: string
+          plan: Json | null
+          source_cycle: string | null
+          started_at: string
+          status: string
+        }
+        Insert: {
+          account_id: string
+          campaign_id: string
+          counts?: Json
+          error?: string | null
+          finished_at?: string | null
+          id: string
+          mode: string
+          plan?: Json | null
+          source_cycle?: string | null
+          started_at: string
+          status: string
+        }
+        Update: {
+          account_id?: string
+          campaign_id?: string
+          counts?: Json
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          mode?: string
+          plan?: Json | null
+          source_cycle?: string | null
+          started_at?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      google_ads_state: {
+        Row: {
+          account_id: string
+          campaign_id: string
+          state: Json
+          updated_at: string
+        }
+        Insert: {
+          account_id: string
+          campaign_id: string
+          state: Json
+          updated_at?: string
+        }
+        Update: {
+          account_id?: string
+          campaign_id?: string
+          state?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
       lead: {
         Row: {
           assigned_to_email: string | null
@@ -668,6 +941,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      google_ads_acquire_lease: {
+        Args: { p_name: string; p_owner: string; p_ttl_ms: number }
+        Returns: boolean
+      }
+      google_ads_renew_lease: {
+        Args: { p_name: string; p_owner: string; p_ttl_ms: number }
+        Returns: boolean
+      }
       claim_photo_session_upload: {
         Args: { p_token: string }
         Returns: {
