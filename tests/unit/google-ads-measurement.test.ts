@@ -50,6 +50,7 @@ beforeEach(() => {
   attributionThrows = false;
   sendMail.mockReset();
   window.sessionStorage.clear();
+  window.localStorage.clear();
   delete window.dataLayer;
   delete window.gtag;
   delete window.pacmanAds;
@@ -154,6 +155,32 @@ describe("8. demandes et conversions", () => {
     fireEvent.click(screen.getByText("Accepter"));
     expect(screen.queryByTestId("meta-pixel")).not.toBeNull();
     expect(screen.queryByTestId("gtag")).toBeNull();
+  });
+
+  it("choix mémorisé: nouvel onglet sans bannière, refus comme accord", () => {
+    mount("/vehicule/900000001");
+    fireEvent.click(screen.getByText("Accepter"));
+    cleanup();
+    window.sessionStorage.clear();
+    mount("/vehicule/900000001");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByTestId("meta-pixel")).not.toBeNull();
+    cleanup();
+    window.sessionStorage.clear();
+    window.localStorage.setItem("pacman.adConsentChoice.v1", JSON.stringify({ consent: "denied", ts: Date.now() }));
+    mount("/vehicule/900000001");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByTestId("meta-pixel")).toBeNull();
+  });
+
+  it("choix expiré après 6 mois: la bannière revient", () => {
+    window.localStorage.setItem(
+      "pacman.adConsentChoice.v1",
+      JSON.stringify({ consent: "granted", ts: Date.now() - 7 * 30 * 24 * 60 * 60 * 1000 }),
+    );
+    mount("/vehicule/900000001");
+    expect(screen.queryByRole("dialog")).not.toBeNull();
+    expect(screen.queryByTestId("meta-pixel")).toBeNull();
   });
 
   it("refus: pas de pixel Meta", () => {
