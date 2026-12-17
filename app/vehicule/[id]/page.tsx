@@ -12,6 +12,7 @@ import { LeadForm } from "./LeadForm";
 import { PhotoGallery } from "./PhotoGallery";
 import { CloseToInventory } from "./CloseToInventory";
 import { AdMeasurement } from "./AdMeasurement";
+import { MetaViewContent } from "./MetaViewContent";
 import { measurementConfig } from "@/lib/google-ads/measurement";
 
 export const revalidate = 900;
@@ -205,6 +206,7 @@ export default async function VehiclePage({ params }: PageProps) {
           )}
         </section>
       </div>
+      <MetaViewContent id={vehicle.id} title={title} priceCad={vehicle.priceCad} />
       {measurement && <AdMeasurement config={measurement} vehicleId={vehicle.id} />}
     </main>
   );

@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * Consentement à la mesure publicitaire, pour l'onglet courant seulement.
+ * Consentement à la mesure publicitaire (Meta et Google), pour l'onglet courant seulement.
  * Rien n'est enregistré ni transmis tant que le visiteur n'a pas accepté.
  */
 
@@ -12,9 +12,11 @@ export interface AdConsent {
   campaignId: string | null;
   adGroupId: string | null;
   adId: string | null;
+  /** Arrivé d'une annonce Google: seul cas où la balise Google se charge. */
+  googleArrival?: boolean;
 }
 
-const KEY = "pacman.adConsent";
+const KEY = "pacman.adConsent.v2";
 const FIRED = "pacman.adConversions";
 const listeners = new Set<() => void>();
 let cache: { raw: string | null; value: AdConsent | null } = { raw: null, value: null };

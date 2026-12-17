@@ -24,9 +24,10 @@ vi.mock("@/lib/supabase/admin", () => ({
   }),
 }));
 vi.mock("@/lib/graph/mail", () => ({ sendGraphEmail: (m: unknown) => sendMail(m) }));
-vi.mock("next/script", () => ({ default: (p: { src: string }) => createElement("script", { "data-testid": "gtag", "data-src": p.src }) }));
+vi.mock("next/script", () => ({ default: (p: { id?: string; src?: string }) => createElement("script", { "data-testid": p.id ?? "gtag", "data-src": p.src }) }));
 
 import { AdMeasurement } from "@/app/vehicule/[id]/AdMeasurement";
+import { Tracking } from "@/app/vehicule/Tracking";
 import { recordPhoneClick } from "@/app/vehicule/[id]/actions";
 import { fireLeadConversion, writeAdConsent } from "@/app/vehicule/[id]/adConsent";
 import { submitLead, type LeadState } from "@/lib/leads/actions";
@@ -136,15 +137,29 @@ describe("8. demandes et conversions", () => {
   const mount = (url: string) => {
     window.history.replaceState({}, "", url);
     return render(
-      createElement("div", null, createElement("a", { href: "tel:+14185550000" }, "418 555-0000"), createElement(AdMeasurement, { config, vehicleId: "900000001" })),
+      createElement("div", null, createElement("a", { href: "tel:+14185550000" }, "418 555-0000"), createElement(AdMeasurement, { config, vehicleId: "900000001" }), createElement(Tracking)),
     );
   };
   const ARRIVAL = "/vehicule/900000001?utm_source=google&utm_medium=cpc&utm_campaign=222222&gads_ag=33&gads_ad=44";
 
-  it("visite ordinaire: aucune bannière, aucune balise", () => {
+  it("visite ordinaire: bannière, et rien de chargé avant le choix", () => {
     mount("/vehicule/900000001");
-    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByRole("dialog")).not.toBeNull();
     expect(screen.queryByTestId("gtag")).toBeNull();
+    expect(screen.queryByTestId("meta-pixel")).toBeNull();
+  });
+
+  it("visite ordinaire acceptée: pixel Meta, pas de balise Google", () => {
+    mount("/vehicule/900000001");
+    fireEvent.click(screen.getByText("Accepter"));
+    expect(screen.queryByTestId("meta-pixel")).not.toBeNull();
+    expect(screen.queryByTestId("gtag")).toBeNull();
+  });
+
+  it("refus: pas de pixel Meta", () => {
+    mount("/vehicule/900000001");
+    fireEvent.click(screen.getByText("Refuser"));
+    expect(screen.queryByTestId("meta-pixel")).toBeNull();
   });
 
   it("arrivée d'une annonce, refus: aucune balise, aucune trace publicitaire", async () => {
@@ -153,7 +168,7 @@ describe("8. demandes et conversions", () => {
     fireEvent.click(screen.getByText("Refuser"));
     expect(screen.queryByTestId("gtag")).toBeNull();
     expect(window.dataLayer).toBeUndefined();
-    expect(window.sessionStorage.getItem("pacman.adConsent")).not.toContain("222222");
+    expect(window.sessionStorage.getItem("pacman.adConsent.v2")).not.toContain("222222");
     fireEvent.click(screen.getByText("418 555-0000"));
     await act(async () => {});
     expect(inserts).toEqual([]);
